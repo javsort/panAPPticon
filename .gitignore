@@ -1,0 +1,21 @@
+# Target APK(s) -- supplied locally, never committed
+apks/*.apk
+
+# Generated runtime output (also lives in the sibling ../app_runtime)
+app_runtime/
+../app_runtime/
+
+# Downloaded Frida server binaries / archives
+frida-server-*
+*.xz
+
+# Python virtual environment (if a host-side frida install is used)
+env/
+.venv/
+
+# Local Make config overrides
+config.local.mk
+
+# Logs and scratch
+*.log
+.target_package

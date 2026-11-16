@@ -1,0 +1,48 @@
+services:
+
+  emulator:
+    # Built locally with `make build-emulator` (see scripts/build-emulator-image.sh).
+    # Override via EMULATOR_IMAGE in config.mk. Google's prebuilt public images
+    # stop at API 30; this default is a locally-built x86_64 API 33 image.
+    image: ${EMULATOR_IMAGE:-emulator:33-google-x64}
+
+    # Extra emulator flags. `-feature -Vulkan` avoids a qemu segfault (exit 139)
+    # seen under Google Play Services load on this host; `-dns-server` works around
+    # a virtio-wifi "no default route" case so the guest has working DNS/internet.
+    environment:
+      EMULATOR_PARAMS: "-dns-server 8.8.8.8,8.8.4.4 -feature -Vulkan"
+
+    devices:
+      - /dev/kvm:/dev/kvm
+
+    volumes:
+      - ${HOME}/.android/adbkey:/root/.android/adbkey:ro
+      - ${HOME}/.android/adbkey.pub:/root/.android/adbkey.pub:ro
+
+    ports:
+      - "5555:5555"
+      - "8554:8554"
+
+    tmpfs:
+      - /data
+
+
+  toolbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.toolbox
+
+    depends_on:
+      - emulator
+  
+    volumes:
+      # Shared SELinux label keeps the repository accessible to toolbox and other containers.
+      - .:/workspace:z
+      - ../app_runtime:/runtime:Z
+  
+    working_dir: /workspace
+  
+    stdin_open: true
+    tty: true
+  
+    command: sleep infinity

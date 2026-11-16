@@ -1,0 +1,24 @@
+Acquisition manifest
+====================
+date (UTC):   2026-11-16T16:46:38Z
+package:      com.duolingo
+versionName:  6.105.2
+versionCode:  2497
+primaryCpuAbi: x86_64
+device serial: localhost:5555
+source:        installed on this device (see how it was installed, e.g. Google Play)
+
+files (sha256):
+  2d6ba6aa9aafab4c29f5c69b8759845b61374175d8f2eee717bbde126f4e9b35  base.apk
+  7fdef6966c16d185fabbf1b7e8c06b2a48d94dd37cd57282033bf0f96e2d0485  split_config.x86_64.apk
+  ee10176fa93c2b6def5e338cd19a56aa15e030ced1cbae5aaa1dff3fbeda6fbd  split_config.xxhdpi.apk
+
+signing certificate (apksigner verify --print-certs base.apk):
+  Signer #1 certificate DN: CN=Vicki Cheung, O=Duolingo
+  Signer #1 certificate SHA-256 digest: 1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731
+  Signer #1 certificate SHA-1 digest: a00bb7d92e38909c2f6c04a80558890e52949cd9
+  Signer #1 certificate MD5 digest: 519e7401358c88bd99828a37295708ff
+  Source Stamp Signer certificate DN: CN=Android, OU=Android, O=Google Inc., L=Mountain View, ST=California, C=US
+  Source Stamp Signer certificate SHA-256 digest: 3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d
+  Source Stamp Signer certificate SHA-1 digest: b1af3a0bf998aeede1a8716a539e5a59da1d86d6
+  Source Stamp Signer certificate MD5 digest: 577b8a9fbc7e308321aec6411169d2fb
