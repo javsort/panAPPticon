@@ -165,6 +165,10 @@ get-ui:
 	@echo "[+] Mirroring emulator screen..."
 	@scrcpy -s localhost:5555 --no-audio
 
+get-ui-server:
+	@echo "[+] Mirroring emulator screen (server only)..."
+	@scrcpy -s 145.100.104.236:5555 --no-audio
+
 emulator-logs:
 	@echo "[+] Following emulator logs..."
 	@docker compose logs -f emulator

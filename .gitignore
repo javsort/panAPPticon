@@ -1,5 +1,6 @@
 # Target APK(s) -- supplied locally, never committed
 apks/*.apk
+apks/*.tar.gz
 
 # Generated runtime output (also lives in the sibling ../app_runtime)
 app_runtime/
