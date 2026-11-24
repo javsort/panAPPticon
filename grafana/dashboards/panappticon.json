@@ -1,0 +1,231 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "name": "Profile changed",
+        "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+        "enable": true,
+        "iconColor": "red",
+        "target": {
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sent_utc AS time, 'streak ' || streak || ' / xp ' || total_xp AS text FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' AND changed ORDER BY sent_utc"
+        }
+      }
+    ]
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "time": { "from": "now-14d", "to": "now" },
+  "timezone": "",
+  "title": "panAPPticon — target activity",
+  "uid": "panappticon-main",
+  "schemaVersion": 39,
+  "version": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "query",
+        "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+        "query": "SELECT DISTINCT target FROM polls ORDER BY 1",
+        "refresh": 1,
+        "includeAll": false,
+        "multi": false,
+        "current": { "text": "MartaMusso2", "value": "MartaMusso2" },
+        "sort": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Current streak",
+      "type": "stat",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "none", "color": { "mode": "fixed", "fixedColor": "orange" } }, "overrides": [] },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT streak FROM polls WHERE target = '$target' ORDER BY sent_utc DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Total XP",
+      "type": "stat",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "none", "color": { "mode": "fixed", "fixedColor": "green" } }, "overrides": [] },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT total_xp FROM polls WHERE target = '$target' ORDER BY sent_utc DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Last poll",
+      "type": "stat",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "dateTimeFromNow", "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT max(sent_utc) AS last_poll FROM polls WHERE target = '$target'"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Poll success rate",
+      "type": "stat",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "yellow", "value": 90 }, { "color": "green", "value": 99 } ] },
+          "color": { "mode": "thresholds" }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 100.0 * count(*) FILTER (WHERE http_status = 200) / NULLIF(count(*), 0) AS success_rate FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target'"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Total XP over time",
+      "type": "timeseries",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "showPoints": "never" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(sent_utc, $__interval), max(total_xp) AS \"Total XP\" FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Streak over time",
+      "type": "timeseries",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "showPoints": "never", "lineInterpolation": "stepAfter" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(sent_utc, $__interval), max(streak) AS \"Streak\" FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "XP gained per bucket",
+      "type": "barchart",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 12 },
+      "fieldConfig": { "defaults": { "unit": "none", "color": { "mode": "fixed", "fixedColor": "green" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" }, "xTickLabelRotation": 0 },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(sent_utc, $__interval), (max(total_xp) - min(total_xp)) AS \"XP gained\" FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Recent activity (15 min window)",
+      "type": "state-timeline",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 12 },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "fillOpacity": 90, "lineWidth": 0 },
+          "mappings": [
+            { "type": "value", "options": { "active": { "color": "green", "index": 0 }, "idle": { "color": "dark-gray", "index": 1 } } }
+          ],
+          "color": { "mode": "thresholds" }
+        },
+        "overrides": []
+      },
+      "options": { "mergeValues": true, "showValue": "never", "rowHeight": 0.9, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sent_utc AS time, CASE WHEN recent_activity_15 THEN 'active' ELSE 'idle' END AS \"activity\" FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' ORDER BY sent_utc"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Poll latency",
+      "type": "timeseries",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 19 },
+      "fieldConfig": { "defaults": { "unit": "ms", "custom": { "drawStyle": "line", "fillOpacity": 5, "lineWidth": 1, "showPoints": "never" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(sent_utc, $__interval), avg(latency_ms) AS \"Avg latency\", max(latency_ms) AS \"Max latency\" FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Observed changes",
+      "type": "table",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 19 },
+      "fieldConfig": { "defaults": { "custom": { "align": "auto" } }, "overrides": [] },
+      "options": { "showHeader": true, "sortBy": [ { "displayName": "sent_utc", "desc": true } ] },
+      "targets": [
+        {
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sent_utc, streak, total_xp, streak_end, recent_activity_15 FROM polls WHERE $__timeFilter(sent_utc) AND target = '$target' AND changed ORDER BY sent_utc DESC LIMIT 200"
+        }
+      ]
+    }
+  ]
+}

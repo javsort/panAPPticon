@@ -7,6 +7,10 @@ export EMULATOR_IMAGE
 TOOLBOX := docker compose exec -T toolbox
 ADB     := $(TOOLBOX) adb -s $(EMULATOR_SERIAL)
 
+# Observability stack (Postgres + Grafana) -- a separate compose project so it
+# has its own lifecycle, independent of the emulator/toolbox lab.
+COMPOSE_OBS := docker compose -f compose.observability.yaml
+
 # Resolve the target package: an explicit PACKAGE wins; otherwise read it from
 # the base APK via aapt inside the toolbox. The shell call only runs when PKG is
 # actually expanded (install/launch/verify/... ), not for `make help`.
@@ -18,6 +22,7 @@ PKG = $(if $(strip $(PACKAGE)),$(strip $(PACKAGE)),$(shell $(TOOLBOX) sh -c "aap
 .PHONY: install-app print-package setup-frida build-emulator push-emulator pull-emulator
 .PHONY: get-ui emulator-logs toolbox-logs app-logs capture-app
 .PHONY: launch-app kill-app frida-run frida-log
+.PHONY: obs-up obs-down obs-reset obs-status obs-logs grafana-logs db-logs db-shell snapshot
 
 help:
 	@echo "panAPPticon -- containerized Android app analysis lab"
@@ -51,6 +56,16 @@ help:
 	@echo "  frida-log      - frida-run, teeing output to a timestamped log file"
 	@echo "  emulator-logs  - Follow emulator container logs"
 	@echo "  toolbox-logs   - Follow toolbox container logs"
+	@echo
+	@echo "Observability (Postgres + Grafana -- separate stack):"
+	@echo "  obs-up         - Start Postgres + Grafana (Grafana on :3000 by default)"
+	@echo "  obs-down       - Stop the stack (data survives in volumes)"
+	@echo "  obs-reset      - Stop AND wipe DB/Grafana volumes (re-imports snapshot next up)"
+	@echo "  obs-status     - Show observability container status"
+	@echo "  obs-logs       - Follow Postgres + Grafana logs"
+	@echo "  grafana-logs   - Follow Grafana logs       db-logs - Follow Postgres logs"
+	@echo "  db-shell       - Open psql in the Postgres container"
+	@echo "  snapshot       - Regenerate db/init/10_seed.sql from db/snap.db"
 	@echo
 	@echo "Config (override on the command line or in config.mk):"
 	@echo "  EMULATOR_IMAGE=$(EMULATOR_IMAGE)"
@@ -221,3 +236,52 @@ frida-log: runtime-dirs
 	@LOGFILE="$(RUNTIME_DIR)/frida/frida-$$(date +%Y%m%d-%H%M%S).log"; \
 		docker compose exec -T toolbox frida -U -f $(PKG) \
 		-l /workspace/$(FRIDA_SCRIPT) 2>&1 | tee "$$LOGFILE"
+
+# ---------------------------------------------------------------------------
+# Observability stack: Postgres (poll store) + Grafana.
+# Separate compose project (compose.observability.yaml) with its own lifecycle.
+# ---------------------------------------------------------------------------
+
+# Regenerate the Postgres seed from the SQLite snapshot. Run before the FIRST
+# `obs-up` (or after snap.db grows + `obs-reset`) to refresh imported data.
+snapshot:
+	@echo "[+] Exporting db/snap.db -> db/init/10_seed.sql ..."
+	@python3 scripts/export-snapshot.py
+
+obs-up: snapshot
+	@if [ ! -f .env ]; then \
+		echo "[!] No .env found -- copying .env.example (CHANGE THE PASSWORDS)."; \
+		cp .env.example .env; \
+	fi
+	@echo "[+] Starting Postgres + Grafana..."
+	@$(COMPOSE_OBS) up -d
+	@echo "[+] Waiting for Postgres health..."
+	@until [ "$$($(COMPOSE_OBS) ps -q db | xargs -r docker inspect -f '{{.State.Health.Status}}' 2>/dev/null)" = "healthy" ]; do \
+		sleep 2; \
+	done
+	@PORT=$$(grep -E '^GRAFANA_PORT=' .env 2>/dev/null | cut -d= -f2); PORT=$${PORT:-3000}; \
+		echo "[+] Up. Grafana: http://localhost:$$PORT  (dashboard: panAPPticon / target activity)"
+
+obs-down:
+	@echo "[+] Stopping observability stack (volumes kept)..."
+	@$(COMPOSE_OBS) down
+
+obs-reset:
+	@echo "[!] Stopping observability stack AND wiping DB/Grafana volumes..."
+	@$(COMPOSE_OBS) down -v
+	@echo "[+] Done. Next 'make obs-up' re-imports the snapshot from scratch."
+
+obs-status:
+	@$(COMPOSE_OBS) ps
+
+obs-logs:
+	@$(COMPOSE_OBS) logs -f
+
+grafana-logs:
+	@$(COMPOSE_OBS) logs -f grafana
+
+db-logs:
+	@$(COMPOSE_OBS) logs -f db
+
+db-shell:
+	@$(COMPOSE_OBS) exec db sh -lc 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'

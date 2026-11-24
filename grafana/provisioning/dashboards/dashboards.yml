@@ -1,0 +1,16 @@
+apiVersion: 1
+
+# Load every dashboard JSON under /var/lib/grafana/dashboards into a
+# "panAPPticon" folder. allowUiUpdates lets you tweak panels in the UI;
+# export the JSON back into grafana/dashboards/ to keep changes.
+providers:
+  - name: panAPPticon
+    orgId: 1
+    folder: panAPPticon
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true
+    updateIntervalSeconds: 15
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

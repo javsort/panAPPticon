@@ -1,0 +1,21 @@
+apiVersion: 1
+
+# Postgres data source for the panAPPticon poll store.
+# Credentials are injected from the grafana container's environment
+# (set in compose.observability.yaml from the project .env).
+datasources:
+  - name: panAPPticon
+    uid: panappticon-pg
+    type: postgres
+    access: proxy
+    url: db:5432
+    user: ${POSTGRES_USER}
+    isDefault: true
+    editable: true
+    jsonData:
+      database: ${POSTGRES_DB}
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}

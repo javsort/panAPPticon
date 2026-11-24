@@ -17,6 +17,10 @@ env/
 # Local Make config overrides
 config.local.mk
 
+# Observability stack: local secrets + generated Postgres seed
+.env
+db/init/10_seed.sql
+
 # Logs and scratch
 *.log
 .target_package
