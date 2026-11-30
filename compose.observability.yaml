@@ -101,3 +101,15 @@ services:
 volumes:
   pgdata:
   grafana-data:
+
+# Pin a fixed subnet for this project's network. The host runs an nftables
+# ruleset (table inet filter) whose `forward` chain is default-drop and only
+# allowlists docker0 -- user-defined bridges are dropped, which blocks the
+# poller's outbound HTTPS. Pinning the subnet lets the host firewall grant
+# egress to exactly this /24 (see the persistent rule in the host nft config),
+# instead of chasing Docker's randomly-assigned bridge names/subnets.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.242.0/24
