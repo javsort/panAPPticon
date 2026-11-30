@@ -253,8 +253,8 @@ obs-up: snapshot
 		echo "[!] No .env found -- copying .env.example (CHANGE THE PASSWORDS)."; \
 		cp .env.example .env; \
 	fi
-	@echo "[+] Starting Postgres + Grafana..."
-	@$(COMPOSE_OBS) up -d
+	@echo "[+] Starting Postgres + Grafana + poller..."
+	@$(COMPOSE_OBS) up -d --build
 	@echo "[+] Waiting for Postgres health..."
 	@until [ "$$($(COMPOSE_OBS) ps -q db | xargs -r docker inspect -f '{{.State.Health.Status}}' 2>/dev/null)" = "healthy" ]; do \
 		sleep 2; \

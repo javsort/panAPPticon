@@ -64,6 +64,40 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro,Z
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro,Z
 
+  # Duolingo poller (python/duopoll.py, unmodified). Long-lived sidecar: the
+  # script's own loop is the scheduler, `restart: unless-stopped` is the only
+  # lifecycle control, so it self-heals across transient DB blips and reboots
+  # for a multi-week run. Do NOT pass --duration/-n here: it must run forever
+  # and let the restart policy be the supervisor.
+  #
+  # Connects over the compose network to `db:5432` directly (not the host
+  # loopback). The DB password is passed via PGPASSWORD (libpq reads it), so it
+  # stays out of the process argv / `docker inspect` output.
+  poller:
+    build:
+      context: .
+      dockerfile: python/Dockerfile.poller
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-panappticon}
+    # Targets + cadence come from .env (see .env.example). --only-changes keeps
+    # the table lean over weeks of polling (error rows are always stored).
+    command: >
+      ${POLL_TARGETS:-ccf_test1}
+      --interval ${POLL_INTERVAL:-5m}
+      --jitter ${POLL_JITTER:-30s}
+      --only-changes
+      --db postgresql://${POSTGRES_USER:-panappticon}@db:5432/${POSTGRES_DB:-panappticon}
+    # Cap log growth over a long unattended run.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   pgdata:
   grafana-data:

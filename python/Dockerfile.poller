@@ -1,0 +1,17 @@
+# Minimal image for the Duolingo poller (python/duopoll.py).
+#
+# Deliberately tiny: the script is pure stdlib EXCEPT for the Postgres path,
+# which needs psycopg. We bake psycopg in so container restarts over a long
+# (multi-week) run never re-fetch it from the network.
+#
+# The script itself is copied in unchanged -- see python/duopoll.py.
+FROM python:3.12-slim
+
+# psycopg 3.x; binary wheel so no build toolchain is needed in the image.
+RUN pip install --no-cache-dir "psycopg[binary]>=3.2,<3.3"
+
+COPY python/duopoll.py /app/duopoll.py
+WORKDIR /app
+
+# -u: unbuffered, so `docker logs` shows each poll line as it happens.
+ENTRYPOINT ["python", "-u", "duopoll.py"]
