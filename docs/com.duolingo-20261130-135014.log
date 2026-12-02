@@ -1,0 +1,514 @@
+--------- beginning of main
+11-30 13:48:59.473  8040  8040 I com.duolingo: Using CollectorTypeCC GC.
+11-30 13:48:59.474  8040  8040 W com.duolingo: Unexpected CPU variant for x86: x86_64.
+11-30 13:48:59.474  8040  8040 W com.duolingo: Known variants: atom, sandybridge, silvermont, kabylake, default
+11-30 13:48:59.558  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+11-30 13:48:59.585  8040  8040 D nativeloader: Configuring classloader-namespace for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/base.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.duolingo
+11-30 13:48:59.586  8040  8040 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/base.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.duolingo
+11-30 13:48:59.586  8040  8040 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/base.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.duolingo
+11-30 13:48:59.589  8040  8040 W ziparchive: Unable to open '/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.dm': No such file or directory
+11-30 13:48:59.589  8040  8040 W ziparchive: Unable to open '/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.dm': No such file or directory
+11-30 13:48:59.589  8040  8040 W com.duolingo: Entry not found
+11-30 13:48:59.590  8040  8040 W ziparchive: Unable to open '/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.dm': No such file or directory
+11-30 13:48:59.590  8040  8040 W ziparchive: Unable to open '/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.dm': No such file or directory
+11-30 13:48:59.590  8040  8040 W com.duolingo: Entry not found
+11-30 13:48:59.590  8040  8040 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/base.apk:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.apk:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/base.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~kTkbEX___NXsPp45l531MQ==/com.duolingo-cI4DYykJ_mP0GHaKt_LFvA==/split_config.xxhdpi.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.duolingo
+11-30 13:48:59.591  8040  8040 W com.duolingo: JIT profile information will not be recorded: profile file does not exist.
+11-30 13:48:59.591  8040  8040 W com.duolingo: JIT profile information will not be recorded: profile file does not exist.
+11-30 13:48:59.595  8040  8040 V GraphicsEnvironment: ANGLE Developer option for 'com.duolingo' set to: 'default'
+11-30 13:48:59.595  8040  8040 V GraphicsEnvironment: ANGLE GameManagerService for com.duolingo: false
+11-30 13:48:59.595  8040  8040 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 13:48:59.599  8040  8040 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+11-30 13:48:59.599  8040  8040 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+11-30 13:48:59.722  8040  8062 D FBAudienceNetwork: SDK dex loading time: 115
+11-30 13:48:59.766  8040  8080 I DuoLog  : [Platform - Data Tooling]: Event blocklist initialized: []
+11-30 13:48:59.789  8040  8105 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10174; state: ENABLED
+11-30 13:48:59.801  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10174; state: ENABLED
+11-30 13:48:59.804  8040  8040 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-30 13:48:59.823  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:1-create_duo_app
+11-30 13:48:59.839  8040  8040 I DuoLog  : [Monetization - Subscription Packaging]: InstallTracker.onAppCreate: checking lastPlayAccess
+11-30 13:48:59.851  8040  8080 I DuoLog  : [Platform - Application Stability and Performance]: Tracking timer event duoapp_super_on_create with duration of 208 ms
+11-30 13:48:59.885  8040  8113 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+11-30 13:48:59.886  8040  8113 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+11-30 13:48:59.886  8040  8082 I DuoLog  : [Growth - Priority Markets]: InstallTracker: tracking install source: {installer_package=null, initiating_package=null, originating_package=null, api_used=getInstallSourceInfo}
+11-30 13:48:59.886  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path end: app_open:1-create_duo_app
+11-30 13:48:59.886  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:3-pre_create_launch
+11-30 13:48:59.904  8040  8113 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:90
+11-30 13:48:59.904  8040  8113 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+11-30 13:48:59.909  8040  8094 W com.facebook.UserSettingsManager: The value for AdvertiserIDCollectionEnabled is currently set to FALSE so you're sending app events without collecting Advertiser ID. This can affect the quality of your advertising and analytics results.
+11-30 13:48:59.939  8040  8152 W com.facebook.internal.NativeProtocol: Apps that target Android API 30+ (Android 11+) cannot call Facebook native apps unless the package visibility needs are declared. Please follow https://developers.facebook.com/docs/android/troubleshooting/#faq_267321845055988 to make the declaration.
+11-30 13:48:59.942  8040  8082 I DuoLog  : [Monetization - Subscription Packaging]: InstallTracker: lastPlayAccess is null, starting referrer connection
+11-30 13:48:59.942  8040  8082 I DuoLog  : [Monetization - Subscription Packaging]: InstallTracker: startConnection to InstallReferrerClient
+11-30 13:48:59.945  8040  8082 I DuoLog  : [Monetization - Subscription Packaging]: InstallTracker: onInstallReferrerSetupFinished responseCode=2
+11-30 13:48:59.945  8040  8082 I DuoLog  : [Monetization - Subscription Packaging]: InstallTracker: referrer FEATURE_NOT_SUPPORTED
+11-30 13:48:59.960  8040  8131 I DuoLog  : [Platform - Application Stability and Performance]: Tracking timer event duoapp_on_create_execution with duration of 250 ms
+11-30 13:49:00.000  8040  8130 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-30 13:49:00.013  8040  8165 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 13:49:00.033  8040  8142 D WM-ForceStopRunnable: The default process name was not specified.
+11-30 13:49:00.033  8040  8142 D WM-ForceStopRunnable: Performing cleanup operations.
+11-30 13:49:00.039  8040  8040 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+11-30 13:49:00.048  8040  8165 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 13:49:00.049  8040  8165 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 13:49:00.107  8040  8040 I AppCompatDelegate: The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+11-30 13:49:00.120  8040  8080 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-30 13:49:00.125  8040  8080 D EGL_emulation: eglCreateContext: 0x736013e71090: maj 3 min 0 rcv 3
+11-30 13:49:00.126  8040  8080 D EGL_emulation: eglMakeCurrent: 0x736013e71090: ver 3 0 (tinfo 0x736235173080) (first time)
+11-30 13:49:00.147  8040  8153 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:00.172  8040  8151 D TrafficStats: tagSocket(103) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:00.189  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path end: app_open:3-pre_create_launch
+11-30 13:49:00.189  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:4-create_launch
+11-30 13:49:00.220  8040  8142 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10174; state: ENABLED
+11-30 13:49:00.220  8040  8142 D WM-SystemJobScheduler: Scheduling work ID c52fc4e4-9e95-499a-8f00-671005ae9659 (com.duolingo.core.cleanup.OldFilesCleanupWorker), Job ID 0
+11-30 13:49:00.291  8040  8121 I DuoLog  : [Platform - Client Architecture]: Running DiskBatteryMetricsStartupTask
+11-30 13:49:00.302  8040  8142 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.339  8040  8081 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:13-load_course_files
+11-30 13:49:00.351  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:2-splash_to_home_requested
+11-30 13:49:00.365  8040  8185 D TrafficStats: tagSocket(107) with statsTag=0x8001, statsUid=-1
+11-30 13:49:00.377  8040  8077 W Adjust  : PRODUCTION: Adjust is running in Production mode. Use this setting only for the build that you want to publish. Set the environment to `sandbox` if you want to test your app!
+11-30 13:49:00.377  8040  8077 W Adjust  : PRODUCTION: Adjust is running in Production mode. Use this setting only for the build that you want to publish. Set the environment to `sandbox` if you want to test your app!
+11-30 13:49:00.396  8040  8040 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+11-30 13:49:00.396  8040  8040 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+11-30 13:49:00.405  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Resumed: LaunchActivity
+11-30 13:49:00.406  8040  8131 I DuoLog  : [Monetization - Energy]: EnergyRegenerationLifecycleTask: Committing batched modifications.
+11-30 13:49:00.425  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:49:00.427  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10174; state: DISABLED
+11-30 13:49:00.439  8040  8143 W Parcel  : Expecting binder but got null!
+11-30 13:49:00.479  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: CombinedLaunchHomeBridge.isLaunching: true
+11-30 13:49:00.479  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: show_launch
+11-30 13:49:00.490  8040  8040 W SentryDeviceInf: type=1400 audit(0.0:47): avc: denied { read } for name="version" dev="proc" ino=4026532035 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=com.duolingo
+11-30 13:49:00.505  8040  8143 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-30 13:49:00.506  8040  8143 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 13:49:00.507  8040  8143 D EGL_emulation: eglCreateContext: 0x736013e76910: maj 3 min 0 rcv 3
+11-30 13:49:00.522  8040  8224 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+11-30 13:49:00.525  8040  8143 D EGL_emulation: eglMakeCurrent: 0x736013e76910: ver 3 0 (tinfo 0x736235173100) (first time)
+11-30 13:49:00.530  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin: app_open:5-prepare_create_home
+11-30 13:49:00.536  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: show_launch
+11-30 13:49:00.536  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: sign_user_in
+11-30 13:49:00.536  8040  8143 I Gralloc4: mapper 4.x is not supported
+11-30 13:49:00.536  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: sign_user_in
+11-30 13:49:00.537  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: get_config
+11-30 13:49:00.537  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: get_config
+11-30 13:49:00.537  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: get_logged_in_user_state
+11-30 13:49:00.537  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: get_logged_in_user_state
+11-30 13:49:00.537  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: start_launch_flow
+11-30 13:49:00.539  8040  8040 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path end: app_open:4-create_launch
+11-30 13:49:00.540  8040  8076 D WM-SystemJobScheduler: Scheduling work ID 608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c (com.duolingo.profile.suggestions.RecommendationHintsUploadWorker), Job ID 1
+11-30 13:49:00.542  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Resumed: LaunchFragment
+11-30 13:49:00.553  8040  8076 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.570  8040  8076 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.571  8040  8040 W View    : requestLayout() improperly called by com.duolingo.core.edgetoedge.SystemBarConstraintHelper{f4b1bf1 V.ED..... ......I. 0,0-0,0 #7f0a11b1 app:id/systemBarHelper} during layout: running second layout pass
+11-30 13:49:00.572  8040  8076 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.579  8040  8164 D TrafficStats: tagSocket(126) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:00.583  8040  8143 W Gralloc4: allocator 4.x is not supported
+11-30 13:49:00.590  8040  8143 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-30 13:49:00.597  8040  8164 V DuoLog  : [Platform - Application Stability and Performance]: Reachability check status for: https://android-api-cf.duolingo.com : true
+11-30 13:49:00.659  8040  8233 D TrafficStats: tagSocket(126) with statsTag=0xf001, statsUid=-1
+11-30 13:49:00.666  8040  8077 I DuoLog  : [Platform - Client Architecture]: Running TrackingStartupTask
+11-30 13:49:00.670  8040  8224 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#com.duolingo, using defaults.
+11-30 13:49:00.684  8040  8076 D WM-SystemJobScheduler: Scheduling work ID d92f25a9-b23a-41e0-bdd8-7f20302ff748 (com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker), Job ID 2
+11-30 13:49:00.704  8040  8250 D TrafficStats: tagSocket(137) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:00.704  8040  8076 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.757  8040  8076 D WM-SystemJobScheduler: Scheduling work ID b546f64a-56a1-438f-88a7-295565ea0a73 (com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker), Job ID 3
+11-30 13:49:00.777  8040  8169 I PlayCore: UID: [10174]  PID: [8040] StandardIntegrity : warmUpIntegrityToken(1073362936157)
+11-30 13:49:00.781  8040  8204 I PlayCore: UID: [10174]  PID: [8040] StandardIntegrity : Initiate binding to the service.
+11-30 13:49:00.793  8040  8076 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:00.793  8040  8076 D WM-GreedyScheduler: Starting tracking for b546f64a-56a1-438f-88a7-295565ea0a73
+11-30 13:49:00.793  8040  8088 E SQLiteLog: (1) no such table: serviceMapping in "SELECT serviceMapping.service, serviceMapping.target FROM serviceMapping"
+11-30 13:49:00.796  8040  8082 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: course params loaded ux8@14697ee
+11-30 13:49:00.803  8040  8158 I FA      : App measurement disabled via the manifest
+11-30 13:49:00.807  8040  8076 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+11-30 13:49:00.819  8040  8076 D WM-ConstraintTracker: r33: initial state = true
+11-30 13:49:00.820  8040  8076 D WM-BrdcstRcvrCnstrntTrc: r33: registering receiver
+11-30 13:49:00.820  8040  8204 I PlayCore: UID: [10174]  PID: [8040] StandardIntegrity : Failed to bind to the service.
+11-30 13:49:00.821  8040  8158 I FA      : App measurement initialized, version: 161000
+11-30 13:49:00.821  8040  8158 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-30 13:49:00.821  8040  8158 I FA      : To enable faster debug mode event logging run:
+11-30 13:49:00.821  8040  8158 I FA      :   adb shell setprop debug.firebase.analytics.app com.duolingo
+11-30 13:49:00.824  8040  8082 I DuoLog  : [Platform - Application Stability and Performance]: Critical Path end: app_open:13-load_course_files
+11-30 13:49:00.834  8040  8076 D WM-WorkConstraintsTrack: NetworkRequestConstraintController register shared callback
+11-30 13:49:00.875  8040  8040 E DuoLog  : [Platform - Security]: Play Integrity initialization error
+11-30 13:49:00.875  8040  8040 E DuoLog  : ed50: -9: Standard Integrity API error (-9): Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device.
+11-30 13:49:00.875  8040  8040 E DuoLog  : Ask the user to update Play Store.
+11-30 13:49:00.875  8040  8040 E DuoLog  :  (https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErrorCode.html#CANNOT_BIND_TO_SERVICE).
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at cbd0.a(Unknown Source:30)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at x9d0.b(Unknown Source:73)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at tkd0.b(Unknown Source:56)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at ijd0.run(Unknown Source:0)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at android.os.Handler.handleCallback(Handler.java:942)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at android.os.Looper.loop(Looper.java:288)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 13:49:00.875  8040  8040 E DuoLog  : Caused by: y9d0: Failed to bind to the service.
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	at x9d0.b(Unknown Source:70)
+11-30 13:49:00.875  8040  8040 E DuoLog  : 	... 7 more
+11-30 13:49:00.876  8040  8040 W DuoLog  : [Platform - Security]: Failed to initialize signal gatherer at startup.
+11-30 13:49:00.876  8040  8040 W DuoLog  : ed50: -9: Standard Integrity API error (-9): Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device.
+11-30 13:49:00.876  8040  8040 W DuoLog  : Ask the user to update Play Store.
+11-30 13:49:00.876  8040  8040 W DuoLog  :  (https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErrorCode.html#CANNOT_BIND_TO_SERVICE).
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at cbd0.a(Unknown Source:30)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at x9d0.b(Unknown Source:73)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at tkd0.b(Unknown Source:56)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at ijd0.run(Unknown Source:0)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at android.os.Handler.handleCallback(Handler.java:942)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at android.os.Looper.loop(Looper.java:288)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 13:49:00.876  8040  8040 W DuoLog  : Caused by: y9d0: Failed to bind to the service.
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	at x9d0.b(Unknown Source:70)
+11-30 13:49:00.876  8040  8040 W DuoLog  : 	... 7 more
+11-30 13:49:00.889  8040  8040 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0)
+11-30 13:49:00.890  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: start_launch_flow
+11-30 13:49:00.890  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: get_onboarding_completion
+11-30 13:49:00.892  8040  8220 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+11-30 13:49:00.892  8040  8220 D WM-WorkConstraintsTrack: Not dispatching constraint state yet: isBlocked=null, capabilitiesInitialized=true
+11-30 13:49:00.892  8040  8220 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onBlockedStatusChanged callback false
+11-30 13:49:00.892  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path end sub step: get_onboarding_completion
+11-30 13:49:00.892  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: Critical Path begin sub step: get_saved_account
+11-30 13:49:00.910  8040  8080 I DuoLog  : [Platform - Application Stability and Performance]: Tracking timer event splash_to_intro with duration of 847 ms
+11-30 13:49:00.919  8040  8076 D WM-Processor: tow: processing WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0)
+11-30 13:49:00.945  8040  8080 I DuoLog  : [Platform - Application Stability and Performance]: Tracking timer event splash_to_ready with duration of 863 ms
+11-30 13:49:00.956  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Resumed: IntroFlowFragment
+11-30 13:49:00.960  8040  8040 I DuoLog  : [Monetization - Subscription Packaging]: IntroFlowFragment: waiting for autoLoginInitiated
+11-30 13:49:01.015  8040  8277 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-30 13:49:01.065  8040  8076 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0)
+11-30 13:49:01.098  8040  8266 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:01.107  8040  8277 D EGL_emulation: eglCreateContext: 0x736013e6f7d0: maj 3 min 0 rcv 3
+11-30 13:49:01.119  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10174; state: ENABLED
+11-30 13:49:01.133  8040  8048 I com.duolingo: JIT allocated 73KB for compiled code of java.lang.Object zq9.a()
+11-30 13:49:01.134  8040  8048 I com.duolingo: Compiler allocated 6013KB to compile java.lang.Object zq9.a()
+11-30 13:49:01.139  8040  8076 D WM-Processor: Work WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0) is already enqueued for processing
+11-30 13:49:01.144  8040  8277 D EGL_emulation: eglMakeCurrent: 0x736013e6f7d0: ver 3 0 (tinfo 0x736235173180) (first time)
+11-30 13:49:01.184  8040  8040 D WM-WorkerWrapper: Starting work for com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker
+11-30 13:49:01.190  8040  8040 W View    : requestLayout() improperly called by com.duolingo.core.edgetoedge.SystemBarConstraintHelper{d5d86a0 V.ED..... ......I. 0,0-0,0 #7f0a11b1 app:id/systemBarHelper} during layout: running second layout pass
+11-30 13:49:01.208  8040  8077 V DuoLog  : [Platform - Application Stability and Performance]: zombie.duolingo.com returned a failure as expected. This indicates normal site conditions.
+11-30 13:49:01.217  8040  8269 D TrafficStats: tagSocket(151) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:01.217  8040  8266 D TrafficStats: tagSocket(156) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:01.276  8040  8079 W com.duolingo: Verification of void com.facebook.ads.redexgen.X.P4.A0F(com.facebook.ads.redexgen.X.Q9) took 111.366ms (314.28 bytecodes/s) (1832B approximate peak alloc)
+11-30 13:49:01.323  8040  8123 I DuoLog  : [Design Accelerator - Design Lab]: RiveLN/RefWorker: Main thread: Rive Renderer is supported.
+11-30 13:49:01.427  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:49:01.456  8040  8123 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=b546f64a-56a1-438f-88a7-295565ea0a73, class=com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker, tags={ com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker } ]
+11-30 13:49:01.466  8040  8105 I WebViewFactory: Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+11-30 13:49:01.488  8040  8105 W ziparchive: Unable to open '/data/app/~~yf0uMKDXyx4owl_93x0Q4A==/com.google.android.trichromelibrary_541412337-nvOwDNrrppSGTlYG79qQHQ==/TrichromeLibrary.dm': No such file or directory
+11-30 13:49:01.488  8040  8105 W ziparchive: Unable to open '/data/app/~~yf0uMKDXyx4owl_93x0Q4A==/com.google.android.trichromelibrary_541412337-nvOwDNrrppSGTlYG79qQHQ==/TrichromeLibrary.dm': No such file or directory
+11-30 13:49:01.488  8040  8105 W com.duolingo: Entry not found
+11-30 13:49:01.497  8040  8040 D WM-Processor: tow b546f64a-56a1-438f-88a7-295565ea0a73 executed; reschedule = false
+11-30 13:49:01.498  8040  8040 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0)
+11-30 13:49:01.498  8040  8040 D WM-SystemJobService: b546f64a-56a1-438f-88a7-295565ea0a73 executed on JobScheduler
+11-30 13:49:01.500  8040  8105 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~yf0uMKDXyx4owl_93x0Q4A==/com.google.android.trichromelibrary_541412337-nvOwDNrrppSGTlYG79qQHQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~JITuHLDxdybY89xxW1Bp0A==/com.google.android.webview-xZocFcy4AYBQNTfODKoXbA==/lib/x86_64:/data/app/~~JITuHLDxdybY89xxW1Bp0A==/com.google.android.webview-xZocFcy4AYBQNTfODKoXbA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yf0uMKDXyx4owl_93x0Q4A==/com.google.android.trichromelibrary_541412337-nvOwDNrrppSGTlYG79qQHQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+11-30 13:49:01.507  8040  8256 D WM-SystemJobScheduler: Cancelling work ID b546f64a-56a1-438f-88a7-295565ea0a73, Job ID 3
+11-30 13:49:01.511  8040  8256 D WM-GreedyScheduler: Cancelling work ID b546f64a-56a1-438f-88a7-295565ea0a73
+11-30 13:49:01.525  8040  8105 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~JITuHLDxdybY89xxW1Bp0A==/com.google.android.webview-xZocFcy4AYBQNTfODKoXbA==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~JITuHLDxdybY89xxW1Bp0A==/com.google.android.webview-xZocFcy4AYBQNTfODKoXbA==/lib/x86_64:/data/app/~~JITuHLDxdybY89xxW1Bp0A==/com.google.android.webview-xZocFcy4AYBQNTfODKoXbA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yf0uMKDXyx4owl_93x0Q4A==/com.google.android.trichromelibrary_541412337-nvOwDNrrppSGTlYG79qQHQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+11-30 13:49:01.543  8040  8256 D WM-SystemJobScheduler: Scheduling work ID b546f64a-56a1-438f-88a7-295565ea0a73 (com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker), Job ID 4
+11-30 13:49:01.555  8040  8256 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:49:01.556  8040  8256 D WM-BrdcstRcvrCnstrntTrc: r33: unregistering receiver
+11-30 13:49:01.569  8040  8256 D WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister shared callback
+11-30 13:49:01.594  8040  8105 I com.duolingo: Waiting for a blocking GC ClassLinker
+11-30 13:49:02.027  8040  8049 I com.duolingo: Background concurrent copying GC freed 328699(17MB) AllocSpace objects, 143(26MB) LOS objects, 49% free, 13MB/26MB, paused 43us,23us total 544.001ms
+11-30 13:49:02.027  8040  8105 I com.duolingo: WaitForGcToComplete blocked ClassLinker on Background for 432.947ms
+11-30 13:49:02.032  8040  8105 I cr_WVCFactoryProvider: Loaded version=109.0.5414.123 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+11-30 13:49:02.048  8040  8372 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.duolingo/app_webview/variations_seed_new"
+11-30 13:49:02.048  8040  8372 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.duolingo/app_webview/variations_seed"
+11-30 13:49:02.048  8040  8372 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+11-30 13:49:02.314  8040  8143 D EGL_emulation: app_time_stats: avg=360.37ms min=27.10ms max=821.50ms count=4
+11-30 13:49:02.318  8040  8040 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+11-30 13:49:02.335  8040  8056 I OpenGLRenderer: Davey! duration=844ms; Flags=0, FrameTimelineVsyncId=16333, IntendedVsync=119885224726, Vsync=119885224726, InputEventId=0, HandleInputStart=119888682746, AnimationStart=119888683627, PerformTraversalsStart=119888964064, DrawStart=119893047280, FrameDeadline=119935224724, FrameInterval=119888678969, FrameStartTime=16666666, SyncQueued=119898500265, SyncStart=119904289621, IssueDrawCommandsStart=119904370162, SwapBuffers=120629137521, FrameCompleted=120735430506, DequeueBufferDuration=5470, QueueBufferDuration=167855, GpuCompleted=120735430506, SwapBuffersCompleted=120725984674, DisplayPresentTime=72904454231819792, CommandSubmissionCompleted=120629137521, 
+11-30 13:49:02.336  8040  8040 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=b546f64a-56a1-438f-88a7-295565ea0a73, generation=0)
+11-30 13:49:02.338  8040  8040 I cr_LibraryLoader: Successfully loaded native library
+11-30 13:49:02.338  8040  8040 I cr_CachingUmaRecorder: Flushed 9 samples from 9 histograms.
+11-30 13:49:02.345  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:49:02.353  8040  8128 I DuoLog  : [Platform - Data Tooling]: Event blocklist initialized: [tour page 2, tour page 3, tour page 4, opened main menu, opened language menu, math_sg_asset_load_attempt, math_sg_asset_slow, prefetched_session_deleted]
+11-30 13:49:02.519  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10174; state: ENABLED
+11-30 13:49:02.712  8040  8164 V DuoLog  : [Growth - Reengagement]: Device Registration failed
+11-30 13:49:02.712  8040  8164 V DuoLog  : ulb
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at aee.invoke(Unknown Source:701)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at ova.apply(Unknown Source:161)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at rb40.onSuccess(Unknown Source:2)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at b2v.onSuccess(Unknown Source:89)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at gc40.run(Unknown Source:12)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at y700.call(Unknown Source:11)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 13:49:02.712  8040  8164 V DuoLog  : 	at java.lang.Thread.run(Thread.java:1012)
+11-30 13:49:03.329  8040  8143 D EGL_emulation: app_time_stats: avg=21.80ms min=10.21ms max=193.55ms count=38
+11-30 13:49:04.334  8040  8143 D EGL_emulation: app_time_stats: avg=14.34ms min=8.93ms max=23.48ms count=52
+11-30 13:49:05.348  8040  8143 D EGL_emulation: app_time_stats: avg=14.63ms min=8.43ms max=22.00ms count=55
+11-30 13:49:06.358  8040  8143 D EGL_emulation: app_time_stats: avg=14.41ms min=7.80ms max=40.43ms count=55
+11-30 13:49:07.365  8040  8143 D EGL_emulation: app_time_stats: avg=14.10ms min=8.67ms max=44.82ms count=52
+11-30 13:49:08.384  8040  8143 D EGL_emulation: app_time_stats: avg=14.26ms min=9.06ms max=18.84ms count=57
+11-30 13:49:09.408  8040  8143 D EGL_emulation: app_time_stats: avg=13.67ms min=7.31ms max=26.92ms count=58
+11-30 13:49:10.422  8040  8143 D EGL_emulation: app_time_stats: avg=14.04ms min=8.38ms max=20.18ms count=58
+11-30 13:49:10.700  8040  8097 W GoogleApiManager: sse0 could not execute call because it requires feature (get_storage_info_api, 1).
+11-30 13:49:11.438  8040  8143 D EGL_emulation: app_time_stats: avg=14.82ms min=7.90ms max=27.35ms count=54
+11-30 13:49:12.442  8040  8143 D EGL_emulation: app_time_stats: avg=14.05ms min=8.50ms max=20.78ms count=53
+11-30 13:49:13.446  8040  8143 D EGL_emulation: app_time_stats: avg=14.79ms min=9.03ms max=28.13ms count=55
+11-30 13:49:14.452  8040  8143 D EGL_emulation: app_time_stats: avg=12.66ms min=8.17ms max=19.80ms count=59
+11-30 13:49:15.462  8040  8143 D EGL_emulation: app_time_stats: avg=14.67ms min=8.54ms max=20.78ms count=58
+11-30 13:49:16.480  8040  8143 D EGL_emulation: app_time_stats: avg=12.43ms min=8.20ms max=22.86ms count=57
+11-30 13:49:17.503  8040  8143 D EGL_emulation: app_time_stats: avg=13.55ms min=8.30ms max=24.84ms count=55
+11-30 13:49:18.510  8040  8143 D EGL_emulation: app_time_stats: avg=14.19ms min=8.74ms max=23.35ms count=59
+11-30 13:49:19.517  8040  8143 D EGL_emulation: app_time_stats: avg=14.15ms min=7.87ms max=22.17ms count=55
+11-30 13:49:20.519  8040  8143 D EGL_emulation: app_time_stats: avg=14.07ms min=7.75ms max=29.96ms count=57
+11-30 13:49:21.529  8040  8143 D EGL_emulation: app_time_stats: avg=13.66ms min=8.72ms max=21.04ms count=58
+11-30 13:49:21.757  8040  8040 I AppCompatDelegate: You should now use the AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR id when requesting this feature.
+11-30 13:49:21.779  8040  8040 I ToolbarWidgetWrapper: Progress display unsupported
+11-30 13:49:21.810  8040  8040 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+11-30 13:49:21.810  8040  8040 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+11-30 13:49:21.814  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Resumed: SignupActivity
+11-30 13:49:21.819  8040  8040 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+11-30 13:49:21.847  8040  8040 W GooglePlayServicesUtil: Google Play services out of date for com.duolingo.  Requires 252400000 but found 231818047
+11-30 13:49:21.847  8040  8040 W PlayServicesImpl: Connection with Google Play Services was not successful. Connection result is: ConnectionResult{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+11-30 13:49:21.861  8040  8040 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Resumed: SigninCredentialsFragment
+11-30 13:49:21.865  8040  8143 W Parcel  : Expecting binder but got null!
+11-30 13:49:21.884  8040  8040 D AutofillManager: Trigger fill request at view entered
+11-30 13:49:21.902  8040  8040 W View    : requestLayout() improperly called by com.duolingo.core.edgetoedge.SystemBarConstraintHelper{5a23bce V.ED..... ......I. 0,0-0,0 #7f0a11b1 app:id/systemBarHelper} during layout: running second layout pass
+11-30 13:49:22.140  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10174; state: ENABLED
+11-30 13:49:22.146  8040  8040 I AssistStructure: Flattened final assist data: 6108 bytes, containing 1 windows, 37 views
+11-30 13:49:22.155  8040  8040 V DuoLog  : [Growth - Onboarding]: No credential found, skip
+11-30 13:49:22.155  8040  8040 V DuoLog  : rns: During begin sign in, failure response from one tap: 16: Cannot find a matching credential.
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at androidx.credentials.playservices.controllers.CredentialProviderBaseController$Companion.getCredentialExceptionTypeToException$credentials_play_services_auth(Unknown Source:33)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at androidx.credentials.playservices.controllers.identityauth.beginsignin.CredentialProviderBeginSignInController.fromGmsException(Unknown Source:52)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at androidx.credentials.playservices.controllers.identityauth.beginsignin.CredentialProviderBeginSignInController.invokePlayServices$lambda$2(Unknown Source:3)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at androidx.credentials.playservices.controllers.identityauth.beginsignin.CredentialProviderBeginSignInController.$r8$lambda$X7C_ZlfIYxWiFWlSmjScArT1Nl0(Unknown Source:0)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at lq.onFailure(Unknown Source:29)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at com.google.android.gms.tasks.zzk.run(Unknown Source:26)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at android.os.Handler.handleCallback(Handler.java:942)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at android.os.Looper.loop(Looper.java:288)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+11-30 13:49:22.155  8040  8040 V DuoLog  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+11-30 13:49:22.539  8040  8143 D EGL_emulation: app_time_stats: avg=27.96ms min=9.36ms max=367.38ms count=32
+11-30 13:49:24.563  8040  8143 D EGL_emulation: app_time_stats: avg=1229.05ms min=29.80ms max=2428.30ms count=2
+11-30 13:49:24.653  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{e5dd692 VFED..CL. .F.PH.ID 42,42-1038,179 #7f0a0a83 app:id/loginView aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:25.444  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:25.484  8040  8040 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10174; state: ENABLED
+11-30 13:49:25.864  8040  8143 D EGL_emulation: app_time_stats: avg=259.71ms min=19.20ms max=478.78ms count=5
+11-30 13:49:26.920  8040  8143 D EGL_emulation: app_time_stats: avg=124.62ms min=9.59ms max=502.40ms count=8
+11-30 13:49:28.413  8040  8143 D EGL_emulation: app_time_stats: avg=497.59ms min=491.30ms max=500.89ms count=3
+11-30 13:49:28.853  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{e5dd692 VFED..CL. .F.PH... 42,42-1038,179 #7f0a0a83 app:id/loginView aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:28.858  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:29.680  8040  8143 D EGL_emulation: app_time_stats: avg=253.26ms min=52.09ms max=508.12ms count=5
+11-30 13:49:29.954  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{c410863 VFED..CL. .F.PH.ID 42,179-1038,316 #7f0a0ca2 app:id/passwordView aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:29.992  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:30.453  8040  8040 D WM-DelayedWorkTracker: Scheduling work 608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c
+11-30 13:49:30.453  8040  8040 D WM-GreedyScheduler: Starting work for 608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c
+11-30 13:49:30.455  8040  8131 D WM-Processor: tow: processing WorkGenerationalId(workSpecId=608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c, generation=0)
+11-30 13:49:30.458  8040  8040 D WM-WorkerWrapper: Starting work for com.duolingo.profile.suggestions.RecommendationHintsUploadWorker
+11-30 13:49:30.962  8040  8143 D EGL_emulation: app_time_stats: avg=245.36ms min=5.62ms max=499.90ms count=5
+11-30 13:49:32.463  8040  8143 D EGL_emulation: app_time_stats: avg=500.12ms min=499.58ms max=500.70ms count=3
+11-30 13:49:33.962  8040  8143 D EGL_emulation: app_time_stats: avg=499.80ms min=499.48ms max=500.08ms count=3
+11-30 13:49:35.462  8040  8143 D EGL_emulation: app_time_stats: avg=499.93ms min=499.88ms max=500.04ms count=3
+11-30 13:49:36.781  8040  8040 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c, generation=0)
+11-30 13:49:36.782  8040  8131 D WM-Processor: Work WorkGenerationalId(workSpecId=608dceb8-fb5f-4ce7-8b6e-d004fcb1ee6c, generation=0) is already enqueued for processing
+11-30 13:49:36.786  8040  8215 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3
+11-30 13:49:36.799  8040  8215 D TrafficStats: tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+11-30 13:49:36.826  8040  8215 I TRuntime.CctTransportBackend: Status Code: 200
+11-30 13:49:36.963  8040  8143 D EGL_emulation: app_time_stats: avg=500.17ms min=499.91ms max=500.69ms count=3
+11-30 13:49:37.963  8040  8143 D EGL_emulation: app_time_stats: avg=500.15ms min=499.20ms max=501.11ms count=2
+11-30 13:49:39.462  8040  8143 D EGL_emulation: app_time_stats: avg=499.67ms min=498.85ms max=500.25ms count=3
+11-30 13:49:40.045  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{c410863 VFED..CL. .F.PH... 42,179-1038,316 #7f0a0ca2 app:id/passwordView aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:40.058  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:40.532  8040  8143 D EGL_emulation: app_time_stats: avg=178.29ms min=34.68ms max=466.10ms count=6
+11-30 13:49:41.962  8040  8143 D EGL_emulation: app_time_stats: avg=357.33ms min=181.66ms max=500.07ms count=4
+11-30 13:49:42.050  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{c410863 VFED..CL. .F.PH.ID 42,179-1038,316 #7f0a0ca2 app:id/passwordView aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:42.063  8040  8143 W Parcel  : Expecting binder but got null!
+11-30 13:49:42.065  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:42.175  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:43.063  8040  8143 D EGL_emulation: app_time_stats: avg=220.08ms min=41.10ms max=499.33ms count=5
+11-30 13:49:44.765  8040  8143 D EGL_emulation: app_time_stats: avg=424.62ms min=19.85ms max=924.70ms count=4
+11-30 13:49:46.262  8040  8143 D EGL_emulation: app_time_stats: avg=498.98ms min=497.62ms max=499.92ms count=3
+11-30 13:49:47.279  8040  8143 D EGL_emulation: app_time_stats: avg=508.54ms min=500.17ms max=516.91ms count=2
+11-30 13:49:48.329  8040  8143 D EGL_emulation: app_time_stats: avg=349.85ms min=49.98ms max=500.16ms count=3
+11-30 13:49:48.437  8040  8040 D InputMethodManager: showSoftInput() view=com.duolingo.feature.signuplogin.CredentialInput{c410863 VFED..CL. .F.PH... 42,179-1038,316 #7f0a0ca2 app:id/passwordView aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+11-30 13:49:48.441  8040  8040 D InsetsController: show(ime(), fromIme=true)
+11-30 13:49:49.800  8040  8143 D EGL_emulation: app_time_stats: avg=294.09ms min=35.25ms max=496.18ms count=5
+11-30 13:49:50.733  8040  8095 E DuoLog  : [Platform - Security]: Play integrity token request error
+11-30 13:49:50.733  8040  8095 E DuoLog  : ed50: -9: Standard Integrity API error (-9): Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device.
+11-30 13:49:50.733  8040  8095 E DuoLog  : Ask the user to update Play Store.
+11-30 13:49:50.733  8040  8095 E DuoLog  :  (https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErrorCode.html#CANNOT_BIND_TO_SERVICE).
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at cbd0.a(Unknown Source:30)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at x9d0.b(Unknown Source:73)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at tkd0.b(Unknown Source:56)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at ijd0.run(Unknown Source:0)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at android.os.Handler.handleCallback(Handler.java:942)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at android.os.Looper.loop(Looper.java:288)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 13:49:50.733  8040  8095 E DuoLog  : Caused by: y9d0: Failed to bind to the service.
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	at x9d0.b(Unknown Source:70)
+11-30 13:49:50.733  8040  8095 E DuoLog  : 	... 7 more
+11-30 13:49:50.757  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:49:50.805  8040  8143 D EGL_emulation: app_time_stats: avg=251.16ms min=13.84ms max=508.26ms count=4
+11-30 13:49:50.991  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:49:50.992  8040  8088 V DuoLog  : [Platform - Application Stability and Performance]: BreadCrumb: Network request error for /login: ErrorResponse 401 {"details": "This server could not verify that you are authorized to access the document you request
+11-30 13:49:51.001  8040  8142 I DuoLog  : [Platform - Application Stability and Performance]: Tracking timer event login_success_or_fail with duration of 268 ms
+11-30 13:49:52.029  8040  8143 D EGL_emulation: app_time_stats: avg=33.42ms min=4.08ms max=500.14ms count=29
+11-30 13:49:53.029  8040  8143 D EGL_emulation: app_time_stats: avg=500.10ms min=499.98ms max=500.21ms count=2
+11-30 13:49:54.529  8040  8143 D EGL_emulation: app_time_stats: avg=499.83ms min=499.63ms max=500.01ms count=3
+11-30 13:49:55.529  8040  8143 D EGL_emulation: app_time_stats: avg=500.09ms min=499.99ms max=500.19ms count=2
+11-30 13:49:56.530  8040  8143 D EGL_emulation: app_time_stats: avg=500.11ms min=499.78ms max=500.45ms count=2
+11-30 13:49:58.029  8040  8143 D EGL_emulation: app_time_stats: avg=499.88ms min=499.29ms max=500.43ms count=3
+11-30 13:49:59.029  8040  8143 D EGL_emulation: app_time_stats: avg=499.97ms min=499.86ms max=500.08ms count=2
+11-30 13:50:00.049  8040  8143 D EGL_emulation: app_time_stats: avg=509.69ms min=499.37ms max=520.01ms count=2
+11-30 13:50:00.390  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:50:00.400  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:50:00.400  8040  8130 V DuoLog  : [Platform - Application Stability and Performance]: zombie.duolingo.com returned a failure as expected. This indicates normal site conditions.
+11-30 13:50:00.619  8040  8040 D WM-DelayedWorkTracker: Scheduling work d92f25a9-b23a-41e0-bdd8-7f20302ff748
+11-30 13:50:00.620  8040  8040 D WM-GreedyScheduler: Starting tracking for d92f25a9-b23a-41e0-bdd8-7f20302ff748
+11-30 13:50:00.621  8040  8123 D WM-ConstraintTracker: r33: initial state = true
+11-30 13:50:00.621  8040  8123 D WM-BrdcstRcvrCnstrntTrc: r33: registering receiver
+11-30 13:50:00.621  8040  8123 D WM-WorkConstraintsTrack: NetworkRequestConstraintController register shared callback
+11-30 13:50:00.622  8040  8220 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+11-30 13:50:00.622  8040  8220 D WM-WorkConstraintsTrack: Not dispatching constraint state yet: isBlocked=null, capabilitiesInitialized=true
+11-30 13:50:00.622  8040  8220 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onBlockedStatusChanged callback false
+11-30 13:50:00.622  8040  8123 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=d92f25a9-b23a-41e0-bdd8-7f20302ff748, generation=0)
+11-30 13:50:00.623  8040  8123 D WM-Processor: tow: processing WorkGenerationalId(workSpecId=d92f25a9-b23a-41e0-bdd8-7f20302ff748, generation=0)
+11-30 13:50:00.624  8040  8040 D WM-WorkerWrapper: Starting work for com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker
+11-30 13:50:00.625  8040  8123 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=d92f25a9-b23a-41e0-bdd8-7f20302ff748, class=com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker, tags={ com.duolingo.data.learner.speech.upload.LearnerSpeechUploadWorker } ]
+11-30 13:50:00.625  8040  8040 D WM-Processor: tow d92f25a9-b23a-41e0-bdd8-7f20302ff748 executed; reschedule = false
+11-30 13:50:00.625  8040  8040 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=d92f25a9-b23a-41e0-bdd8-7f20302ff748, generation=0)
+11-30 13:50:00.626  8040  8123 D WM-SystemJobScheduler: Cancelling work ID d92f25a9-b23a-41e0-bdd8-7f20302ff748, Job ID 2
+11-30 13:50:00.626  8040  8123 D WM-GreedyScheduler: Cancelling work ID d92f25a9-b23a-41e0-bdd8-7f20302ff748
+11-30 13:50:00.627  8040  8123 D WM-GreedyScheduler: Ignoring {WorkSpec: c52fc4e4-9e95-499a-8f00-671005ae9659}. Requires device idle.
+11-30 13:50:00.627  8040  8123 D WM-BrdcstRcvrCnstrntTrc: r33: unregistering receiver
+11-30 13:50:00.627  8040  8123 D WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister shared callback
+11-30 13:50:01.546  8040  8143 D EGL_emulation: app_time_stats: avg=498.96ms min=497.11ms max=499.91ms count=3
+11-30 13:50:02.547  8040  8143 D EGL_emulation: app_time_stats: avg=500.22ms min=500.18ms max=500.25ms count=2
+11-30 13:50:04.046  8040  8143 D EGL_emulation: app_time_stats: avg=499.84ms min=499.52ms max=500.32ms count=3
+11-30 13:50:05.546  8040  8143 D EGL_emulation: app_time_stats: avg=500.01ms min=499.73ms max=500.37ms count=3
+11-30 13:50:07.046  8040  8143 D EGL_emulation: app_time_stats: avg=499.90ms min=499.24ms max=500.49ms count=3
+11-30 13:50:08.546  8040  8143 D EGL_emulation: app_time_stats: avg=499.76ms min=499.39ms max=500.49ms count=3
+11-30 13:50:09.563  8040  8143 D EGL_emulation: app_time_stats: avg=508.43ms min=499.29ms max=517.57ms count=2
+11-30 13:50:10.563  8040  8143 D EGL_emulation: app_time_stats: avg=500.39ms min=500.34ms max=500.45ms count=2
+11-30 13:50:12.063  8040  8143 D EGL_emulation: app_time_stats: avg=499.80ms min=499.41ms max=500.06ms count=3
+11-30 13:50:13.064  8040  8143 D EGL_emulation: app_time_stats: avg=500.32ms min=499.99ms max=500.65ms count=2
+11-30 13:50:14.563  8040  8143 D EGL_emulation: app_time_stats: avg=499.72ms min=498.28ms max=501.19ms count=3
+11-30 13:50:16.064  8040  8143 D EGL_emulation: app_time_stats: avg=500.22ms min=499.51ms max=501.05ms count=3
+11-30 13:50:17.563  8040  8143 D EGL_emulation: app_time_stats: avg=499.63ms min=499.62ms max=499.65ms count=3
+11-30 13:50:18.563  8040  8143 D EGL_emulation: app_time_stats: avg=500.41ms min=500.19ms max=500.64ms count=2
+11-30 13:50:20.063  8040  8143 D EGL_emulation: app_time_stats: avg=499.64ms min=499.14ms max=500.26ms count=3
+11-30 13:50:21.563  8040  8143 D EGL_emulation: app_time_stats: avg=500.02ms min=499.58ms max=500.40ms count=3
+11-30 13:50:23.079  8040  8143 D EGL_emulation: app_time_stats: avg=505.37ms min=499.64ms max=516.76ms count=3
+11-30 13:50:24.080  8040  8143 D EGL_emulation: app_time_stats: avg=500.26ms min=500.11ms max=500.41ms count=2
+11-30 13:50:25.080  8040  8143 D EGL_emulation: app_time_stats: avg=500.07ms min=499.25ms max=500.90ms count=2
+11-30 13:50:26.579  8040  8143 D EGL_emulation: app_time_stats: avg=499.75ms min=499.18ms max=500.35ms count=3
+11-30 13:50:28.080  8040  8143 D EGL_emulation: app_time_stats: avg=499.98ms min=498.96ms max=500.63ms count=3
+11-30 13:50:29.596  8040  8143 D EGL_emulation: app_time_stats: avg=505.46ms min=499.43ms max=517.00ms count=3
+11-30 13:50:31.096  8040  8143 D EGL_emulation: app_time_stats: avg=499.59ms min=499.04ms max=500.57ms count=3
+11-30 13:50:32.113  8040  8143 D EGL_emulation: app_time_stats: avg=508.37ms min=499.97ms max=516.76ms count=2
+11-30 13:50:33.613  8040  8143 D EGL_emulation: app_time_stats: avg=499.88ms min=499.37ms max=500.57ms count=3
+11-30 13:50:34.630  8040  8143 D EGL_emulation: app_time_stats: avg=508.48ms min=500.07ms max=516.89ms count=2
+11-30 13:50:36.130  8040  8143 D EGL_emulation: app_time_stats: avg=499.89ms min=499.38ms max=500.55ms count=3
+11-30 13:50:37.130  8040  8143 D EGL_emulation: app_time_stats: avg=500.18ms min=499.79ms max=500.57ms count=2
+11-30 13:50:38.146  8040  8143 D EGL_emulation: app_time_stats: avg=507.94ms min=499.72ms max=516.16ms count=2
+11-30 13:50:39.146  8040  8143 D EGL_emulation: app_time_stats: avg=500.16ms min=499.84ms max=500.48ms count=2
+11-30 13:50:40.664  8040  8143 D EGL_emulation: app_time_stats: avg=505.72ms min=499.65ms max=517.85ms count=3
+11-30 13:50:42.162  8040  8143 D EGL_emulation: app_time_stats: avg=499.59ms min=499.19ms max=499.94ms count=3
+11-30 13:50:43.163  8040  8143 D EGL_emulation: app_time_stats: avg=500.09ms min=499.81ms max=500.38ms count=2
+11-30 13:50:44.179  8040  8143 D EGL_emulation: app_time_stats: avg=508.39ms min=500.06ms max=516.72ms count=2
+11-30 13:50:45.696  8040  8143 D EGL_emulation: app_time_stats: avg=505.55ms min=499.75ms max=516.85ms count=3
+11-30 13:50:47.196  8040  8143 D EGL_emulation: app_time_stats: avg=499.82ms min=499.67ms max=499.94ms count=3
+11-30 13:50:48.196  8040  8143 D EGL_emulation: app_time_stats: avg=500.25ms min=500.06ms max=500.44ms count=2
+11-30 13:50:49.213  8040  8143 D EGL_emulation: app_time_stats: avg=508.32ms min=500.69ms max=515.96ms count=2
+11-30 13:50:50.213  8040  8143 D EGL_emulation: app_time_stats: avg=499.99ms min=499.76ms max=500.21ms count=2
+11-30 13:50:51.214  8040  8143 D EGL_emulation: app_time_stats: avg=500.28ms min=500.15ms max=500.41ms count=2
+11-30 13:50:52.229  8040  8143 D EGL_emulation: app_time_stats: avg=507.54ms min=499.87ms max=515.20ms count=2
+11-30 13:50:53.229  8040  8143 D EGL_emulation: app_time_stats: avg=500.06ms min=499.50ms max=500.62ms count=2
+11-30 13:50:54.746  8040  8143 D EGL_emulation: app_time_stats: avg=505.47ms min=499.32ms max=516.58ms count=3
+11-30 13:50:55.746  8040  8143 D EGL_emulation: app_time_stats: avg=500.02ms min=499.92ms max=500.12ms count=2
+11-30 13:50:56.746  8040  8143 D EGL_emulation: app_time_stats: avg=500.12ms min=500.06ms max=500.19ms count=2
+11-30 13:50:57.763  8040  8143 D EGL_emulation: app_time_stats: avg=508.21ms min=499.56ms max=516.86ms count=2
+11-30 13:50:58.763  8040  8143 D EGL_emulation: app_time_stats: avg=500.16ms min=499.84ms max=500.48ms count=2
+11-30 13:51:00.263  8040  8143 D EGL_emulation: app_time_stats: avg=499.74ms min=499.36ms max=500.06ms count=3
+11-30 13:51:00.390  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:51:00.409  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:51:00.409  8040  8123 V DuoLog  : [Platform - Application Stability and Performance]: zombie.duolingo.com returned a failure as expected. This indicates normal site conditions.
+11-30 13:51:01.279  8040  8143 D EGL_emulation: app_time_stats: avg=508.35ms min=500.54ms max=516.15ms count=2
+11-30 13:51:02.779  8040  8143 D EGL_emulation: app_time_stats: avg=499.98ms min=498.05ms max=501.58ms count=3
+11-30 13:51:03.796  8040  8143 D EGL_emulation: app_time_stats: avg=508.10ms min=499.39ms max=516.81ms count=2
+11-30 13:51:05.296  8040  8143 D EGL_emulation: app_time_stats: avg=500.03ms min=499.32ms max=500.48ms count=3
+11-30 13:51:06.812  8040  8143 D EGL_emulation: app_time_stats: avg=505.30ms min=498.96ms max=516.39ms count=3
+11-30 13:51:07.814  8040  8143 D EGL_emulation: app_time_stats: avg=500.71ms min=500.07ms max=501.36ms count=2
+11-30 13:51:09.312  8040  8143 D EGL_emulation: app_time_stats: avg=499.57ms min=498.68ms max=500.03ms count=3
+11-30 13:51:10.329  8040  8143 D EGL_emulation: app_time_stats: avg=508.08ms min=499.80ms max=516.35ms count=2
+11-30 13:51:11.329  8040  8143 D EGL_emulation: app_time_stats: avg=500.12ms min=499.98ms max=500.26ms count=2
+11-30 13:51:12.345  8040  8143 D EGL_emulation: app_time_stats: avg=507.85ms min=499.39ms max=516.31ms count=2
+11-30 13:51:13.348  8040  8143 D EGL_emulation: app_time_stats: avg=501.40ms min=500.29ms max=502.51ms count=2
+11-30 13:51:14.863  8040  8143 D EGL_emulation: app_time_stats: avg=504.83ms min=497.56ms max=516.88ms count=3
+11-30 13:51:16.362  8040  8143 D EGL_emulation: app_time_stats: avg=499.84ms min=499.66ms max=499.99ms count=3
+11-30 13:51:17.879  8040  8143 D EGL_emulation: app_time_stats: avg=505.53ms min=499.84ms max=516.68ms count=3
+11-30 13:51:18.879  8040  8143 D EGL_emulation: app_time_stats: avg=500.08ms min=500.05ms max=500.11ms count=2
+11-30 13:51:19.881  8040  8143 D EGL_emulation: app_time_stats: avg=500.97ms min=499.71ms max=502.23ms count=2
+11-30 13:51:20.896  8040  8143 D EGL_emulation: app_time_stats: avg=507.22ms min=497.60ms max=516.84ms count=2
+11-30 13:51:22.396  8040  8143 D EGL_emulation: app_time_stats: avg=499.92ms min=499.22ms max=500.58ms count=3
+11-30 13:51:23.396  8040  8143 D EGL_emulation: app_time_stats: avg=500.11ms min=499.87ms max=500.34ms count=2
+11-30 13:51:24.412  8040  8143 D EGL_emulation: app_time_stats: avg=508.14ms min=499.77ms max=516.51ms count=2
+11-30 13:51:25.413  8040  8143 D EGL_emulation: app_time_stats: avg=499.99ms min=499.28ms max=500.70ms count=2
+11-30 13:51:26.928  8040  8143 D EGL_emulation: app_time_stats: avg=505.00ms min=499.42ms max=515.97ms count=3
+11-30 13:51:27.929  8040  8143 D EGL_emulation: app_time_stats: avg=500.23ms min=500.03ms max=500.43ms count=2
+11-30 13:51:28.929  8040  8143 D EGL_emulation: app_time_stats: avg=500.09ms min=499.39ms max=500.79ms count=2
+11-30 13:51:29.945  8040  8143 D EGL_emulation: app_time_stats: avg=508.10ms min=499.95ms max=516.25ms count=2
+11-30 13:51:31.446  8040  8143 D EGL_emulation: app_time_stats: avg=500.14ms min=499.38ms max=500.63ms count=3
+11-30 13:51:32.965  8040  8143 D EGL_emulation: app_time_stats: avg=506.10ms min=499.37ms max=519.27ms count=3
+11-30 13:51:34.462  8040  8143 D EGL_emulation: app_time_stats: avg=499.17ms min=497.82ms max=500.12ms count=3
+11-30 13:51:35.463  8040  8143 D EGL_emulation: app_time_stats: avg=500.05ms min=499.46ms max=500.64ms count=2
+11-30 13:51:36.479  8040  8143 D EGL_emulation: app_time_stats: avg=508.04ms min=500.06ms max=516.02ms count=2
+11-30 13:51:37.479  8040  8143 D EGL_emulation: app_time_stats: avg=500.07ms min=499.53ms max=500.61ms count=2
+11-30 13:51:38.496  8040  8143 D EGL_emulation: app_time_stats: avg=508.23ms min=499.92ms max=516.54ms count=2
+11-30 13:51:39.496  8040  8143 D EGL_emulation: app_time_stats: avg=500.02ms min=499.44ms max=500.59ms count=2
+11-30 13:51:40.496  8040  8143 D EGL_emulation: app_time_stats: avg=500.17ms min=499.72ms max=500.61ms count=2
+11-30 13:51:41.513  8040  8143 D EGL_emulation: app_time_stats: avg=508.02ms min=500.01ms max=516.02ms count=2
+11-30 13:51:43.011  8040  8143 D EGL_emulation: app_time_stats: avg=499.50ms min=498.67ms max=499.92ms count=3
+11-30 13:51:44.012  8040  8143 D EGL_emulation: app_time_stats: avg=500.33ms min=500.13ms max=500.52ms count=2
+11-30 13:51:45.029  8040  8143 D EGL_emulation: app_time_stats: avg=508.35ms min=500.18ms max=516.51ms count=2
+11-30 13:51:46.529  8040  8143 D EGL_emulation: app_time_stats: avg=499.96ms min=499.18ms max=500.41ms count=3
+11-30 13:51:47.546  8040  8143 D EGL_emulation: app_time_stats: avg=508.23ms min=500.12ms max=516.35ms count=2
+11-30 13:51:48.546  8040  8143 D EGL_emulation: app_time_stats: avg=500.23ms min=500.09ms max=500.37ms count=2
+11-30 13:51:50.046  8040  8143 D EGL_emulation: app_time_stats: avg=499.87ms min=499.75ms max=499.93ms count=3
+11-30 13:51:51.062  8040  8143 D EGL_emulation: app_time_stats: avg=507.88ms min=500.46ms max=515.30ms count=2
+11-30 13:51:52.064  8040  8143 D EGL_emulation: app_time_stats: avg=500.94ms min=500.53ms max=501.36ms count=2
+11-30 13:51:53.563  8040  8143 D EGL_emulation: app_time_stats: avg=499.65ms min=499.42ms max=499.96ms count=3
+11-30 13:51:54.579  8040  8143 D EGL_emulation: app_time_stats: avg=508.09ms min=498.88ms max=517.30ms count=2
+11-30 13:51:56.079  8040  8143 D EGL_emulation: app_time_stats: avg=500.09ms min=499.13ms max=500.81ms count=3
+11-30 13:51:57.096  8040  8143 D EGL_emulation: app_time_stats: avg=508.17ms min=500.06ms max=516.27ms count=2
+11-30 13:51:58.596  8040  8143 D EGL_emulation: app_time_stats: avg=499.93ms min=499.66ms max=500.12ms count=3
+11-30 13:51:59.612  8040  8143 D EGL_emulation: app_time_stats: avg=508.25ms min=499.94ms max=516.56ms count=2
+11-30 13:52:00.391  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:52:00.400  8040  8078 E QTagParser: Error reading from /proc/net/xt_qtaguid/stats. Please check if this file exists.
+11-30 13:52:00.400  8040  8088 V DuoLog  : [Platform - Application Stability and Performance]: zombie.duolingo.com returned a failure as expected. This indicates normal site conditions.
+11-30 13:52:00.613  8040  8143 D EGL_emulation: app_time_stats: avg=500.12ms min=500.00ms max=500.23ms count=2
+11-30 13:52:02.129  8040  8143 D EGL_emulation: app_time_stats: avg=505.46ms min=499.37ms max=516.96ms count=3
+11-30 13:52:03.629  8040  8143 D EGL_emulation: app_time_stats: avg=499.87ms min=499.71ms max=500.05ms count=3
+11-30 13:52:04.629  8040  8143 D EGL_emulation: app_time_stats: avg=500.00ms min=499.85ms max=500.16ms count=2
+11-30 13:52:05.646  8040  8143 D EGL_emulation: app_time_stats: avg=508.37ms min=500.46ms max=516.27ms count=2
+11-30 13:52:06.646  8040  8143 D EGL_emulation: app_time_stats: avg=499.74ms min=498.86ms max=500.61ms count=2
+11-30 13:52:08.162  8040  8143 D EGL_emulation: app_time_stats: avg=505.15ms min=498.75ms max=516.70ms count=3
+11-30 13:52:09.663  8040  8143 D EGL_emulation: app_time_stats: avg=500.20ms min=499.77ms max=500.71ms count=3
+11-30 13:52:11.179  8040  8143 D EGL_emulation: app_time_stats: avg=505.21ms min=499.37ms max=516.05ms count=3
+11-30 13:52:12.679  8040  8143 D EGL_emulation: app_time_stats: avg=500.08ms min=499.70ms max=500.36ms count=3
+11-30 13:52:13.679  8040  8143 D EGL_emulation: app_time_stats: avg=500.05ms min=500.04ms max=500.07ms count=2
+11-30 13:52:14.696  8040  8143 D EGL_emulation: app_time_stats: avg=508.23ms min=500.31ms max=516.14ms count=2
+11-30 13:52:16.196  8040  8143 D EGL_emulation: app_time_stats: avg=500.14ms min=499.66ms max=500.60ms count=3
+11-30 13:52:17.212  8040  8143 D EGL_emulation: app_time_stats: avg=508.02ms min=499.92ms max=516.12ms count=2
+11-30 13:52:18.712  8040  8143 D EGL_emulation: app_time_stats: avg=499.96ms min=498.04ms max=501.66ms count=3
+11-30 13:52:20.229  8040  8143 D EGL_emulation: app_time_stats: avg=505.38ms min=499.06ms max=516.96ms count=3
+11-30 13:52:21.730  8040  8143 D EGL_emulation: app_time_stats: avg=500.46ms min=499.84ms max=501.50ms count=3
+11-30 13:52:23.245  8040  8143 D EGL_emulation: app_time_stats: avg=504.93ms min=498.85ms max=516.21ms count=3
+11-30 13:52:24.246  8040  8143 D EGL_emulation: app_time_stats: avg=500.21ms min=499.90ms max=500.51ms count=2
+11-30 13:52:25.247  8040  8143 D EGL_emulation: app_time_stats: avg=500.29ms min=499.42ms max=501.17ms count=2
+11-30 13:52:26.262  8040  8143 D EGL_emulation: app_time_stats: avg=507.81ms min=501.09ms max=514.53ms count=2
+11-30 13:52:27.762  8040  8143 D EGL_emulation: app_time_stats: avg=499.98ms min=499.87ms max=500.04ms count=3
+11-30 13:52:29.280  8040  8143 D EGL_emulation: app_time_stats: avg=505.90ms min=499.34ms max=517.97ms count=3
+11-30 13:52:30.783  8040  8143 D EGL_emulation: app_time_stats: avg=500.95ms min=498.92ms max=503.76ms count=3
+11-30 13:52:32.296  8040  8143 D EGL_emulation: app_time_stats: avg=504.17ms min=494.91ms max=516.86ms count=3
+11-30 13:52:33.796  8040  8143 D EGL_emulation: app_time_stats: avg=500.05ms min=499.87ms max=500.38ms count=3
+11-30 13:52:35.312  8040  8143 D EGL_emulation: app_time_stats: avg=505.44ms min=499.71ms max=516.80ms count=3
+11-30 13:52:36.812  8040  8143 D EGL_emulation: app_time_stats: avg=500.00ms min=499.72ms max=500.32ms count=3
+11-30 13:52:38.329  8040  8143 D EGL_emulation: app_time_stats: avg=505.49ms min=497.86ms max=516.72ms count=3
