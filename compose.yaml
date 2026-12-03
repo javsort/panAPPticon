@@ -23,8 +23,13 @@ services:
       - "5555:5555"
       - "8554:8554"
 
-    tmpfs:
-      - /data
+    # The emulator's writable disk (userdata-qemu.img) lives under /data. It holds
+    # the device Google account AND every app's data (incl. com.duolingo's session
+    # token), so persisting it keeps the phone + Duolingo logged in across restarts.
+    # Was `tmpfs: [/data]` (clean slate every run). To wipe back to a clean
+    # baseline: `docker compose down -v` (removes the emulator-data volume).
+    volumes:
+      - emulator-data:/data
 
 
   toolbox:
@@ -44,5 +49,10 @@ services:
   
     stdin_open: true
     tty: true
-  
+
     command: sleep infinity
+
+
+volumes:
+  # Persistent emulator /data. Survives `down`/`up`; only `down -v` removes it.
+  emulator-data:
