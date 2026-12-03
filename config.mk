@@ -35,7 +35,18 @@
 #   make up               # pulls/runs $(EMULATOR_IMAGE) in a container
 #
 # EMULATOR_LOCAL_TAG: the tag `make build-emulator` produces on the build host.
-EMULATOR_LOCAL_TAG ?= emulator:33-google-x64
+#
+# NON-ROOTED LAB (this branch): run the Play-enabled, Play-CERTIFIED image so
+# Google sign-in works and Google Play Services auto-updates. Trade-off: this
+# image is NOT rootable, so there is no frida-server -- use frida-gadget (patch
+# the APK) if you need instrumentation, and keep the APK otherwise unmodified or
+# Google sign-in breaks on a re-signed build.
+#
+# Build it with the playstore SELECTOR -- a bare `make build-emulator` would
+# build the google_apis (rootable, no Play Store) image instead:
+#   IMAGE_TAG=33-google-playstore-x64 IMAGE_SELECTOR='T google_apis_playstore x86_64$' \
+#     BUILD_TMPDIR=/var/tmp make build-emulator
+EMULATOR_LOCAL_TAG ?= emulator:33-google-playstore-x64
 #
 # EMULATOR_IMAGE: what the lab actually runs. Leave it equal to the local tag for
 # a single machine. To build once and pull everywhere, set it to a registry path
