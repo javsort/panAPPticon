@@ -196,7 +196,8 @@ launch-app:
 	@$(TOOLBOX) sh -lc 'PKG="$(PKG)"; S="$(EMULATOR_SERIAL)"; \
 		if ! adb -s "$$S" shell pm path "$$PKG" >/dev/null 2>&1; then \
 			echo "[!] $$PKG is not installed."; \
-			echo "    The emulator /data is tmpfs, so recreating it wipes the app + Frida."; \
+			echo "    The emulator /data is on a persistent volume (emulator-data), so it"; \
+			echo "    survives restarts; only 'docker compose down -v' wipes the app + Frida."; \
 			echo "    Run: make install-app   (then make setup-frida), or make setup."; \
 			exit 1; \
 		fi; \

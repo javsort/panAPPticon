@@ -18,18 +18,20 @@ services:
     volumes:
       - ${HOME}/.android/adbkey:/root/.android/adbkey:ro
       - ${HOME}/.android/adbkey.pub:/root/.android/adbkey.pub:ro
+      # Patched launcher overriding the image's one (scripts/emulator/launch-emulator.sh):
+      # drops `-wipe-data` and keeps ANDROID_AVD_HOME pointed at the /data volume,
+      # so userdata (accounts, app sessions, contacts) actually persists across restarts.
+      - ./scripts/emulator/launch-emulator.sh:/android/sdk/launch-emulator.sh:ro,z
+      # The emulator's writable disk (userdata-qemu.img) lives under /data. It
+      # holds the device Google account AND every app's data (incl. com.duolingo's
+      # session token), so persisting it keeps the phone + Duolingo logged in
+      # across restarts. Was `tmpfs: [/data]` (clean slate every run). To wipe
+      # back to a clean baseline: `docker compose down -v`.
+      - emulator-data:/data
 
     ports:
       - "5555:5555"
       - "8554:8554"
-
-    # The emulator's writable disk (userdata-qemu.img) lives under /data. It holds
-    # the device Google account AND every app's data (incl. com.duolingo's session
-    # token), so persisting it keeps the phone + Duolingo logged in across restarts.
-    # Was `tmpfs: [/data]` (clean slate every run). To wipe back to a clean
-    # baseline: `docker compose down -v` (removes the emulator-data volume).
-    volumes:
-      - emulator-data:/data
 
 
   toolbox:
