@@ -1,0 +1,1272 @@
+===== files/res/v2/rest/2017-06-30/users/14496568885615.json =====
+105c105
+<       "xp": 11
+---
+>       "xp": 36
+129c129
+<     "gems": 505,
+---
+>     "gems": 515,
+137c137
+<   "hasRecentActivity15": false,
+---
+>   "hasRecentActivity15": true,
+172c172
+<           "amount": 14,
+---
+>           "amount": 64,
+175c175
+<           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-1-GEMS",
+---
+>           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-2-GEMS",
+179c179
+<           "amount": 64,
+---
+>           "amount": 13,
+182c182
+<           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-2-GEMS",
+---
+>           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-3-GEMS",
+186c186
+<           "amount": 13,
+---
+>           "amount": 14,
+189c189
+<           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-3-GEMS",
+---
+>           "id": "DAILY_GOAL-c8aca954_8420_3f49_9734_3501453a680b-1-GEMS",
+199c199
+<           "amount": 18,
+---
+>           "amount": 6,
+202c202
+<           "id": "DAILY_GOAL_BALANCED-67719a61_f135_33c5_99ea_3469a1fb5e1f-2-GEMS",
+---
+>           "id": "DAILY_GOAL_BALANCED-67719a61_f135_33c5_99ea_3469a1fb5e1f-1-GEMS",
+206c206
+<           "amount": 6,
+---
+>           "amount": 18,
+209c209
+<           "id": "DAILY_GOAL_BALANCED-67719a61_f135_33c5_99ea_3469a1fb5e1f-1-GEMS",
+---
+>           "id": "DAILY_GOAL_BALANCED-67719a61_f135_33c5_99ea_3469a1fb5e1f-2-GEMS",
+222c222
+<           "id": "DAILY_GOAL_DOUBLE-f58bd0f4_7f2f_3265_bb65_f3f4fe270cd5-2-GEMS",
+---
+>           "id": "DAILY_GOAL_DOUBLE-f58bd0f4_7f2f_3265_bb65_f3f4fe270cd5-1-GEMS",
+229c229
+<           "id": "DAILY_GOAL_DOUBLE-f58bd0f4_7f2f_3265_bb65_f3f4fe270cd5-1-GEMS",
+---
+>           "id": "DAILY_GOAL_DOUBLE-f58bd0f4_7f2f_3265_bb65_f3f4fe270cd5-2-GEMS",
+239,269d238
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-in_lesson_skip",
+<           "isAdReward": false,
+<           "itemId": "in_lesson_skip"
+<         },
+<         {
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-TIMER_BOOST",
+<           "isAdReward": false,
+<           "itemId": "TIMER_BOOST"
+<         },
+<         {
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-in_lesson_retry",
+<           "isAdReward": false,
+<           "itemId": "in_lesson_retry"
+<         },
+<         {
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-xp_boost_stackable",
+<           "isAdReward": false,
+<           "itemId": "xp_boost_stackable"
+<         },
+<         {
+<           "amount": 11,
+<           "consumed": false,
+<           "currency": "GEMS",
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-AD_REWARD_CHEST-GEMS",
+<           "isAdReward": false
+<         },
+<         {
+278,289d246
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-STREAK_FREEZE",
+<           "isAdReward": false,
+<           "itemId": "STREAK_FREEZE"
+<         },
+<         {
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-SECOND_STREAK_FREEZE",
+<           "isAdReward": false,
+<           "itemId": "STREAK_FREEZE"
+<         },
+<         {
+<           "consumed": false,
+293,312d249
+<         }
+<       ]
+<     },
+<     {
+<       "id": "e6f9e94e_530d_3455_9fcc_4c47ae480d17",
+<       "rewardBundleType": "DAILY_QUEST_FIRST_TIERED_CHEST",
+<       "rewards": [
+<         {
+<           "category": "DAILY_QUEST_DEFAULT",
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_DEFAULT_GEM",
+<           "isAdReward": false,
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "GEM"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 91
+315d251
+<           "category": "DAILY_QUEST_DEFAULT",
+317c253
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_DEFAULT_ENERGY",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-SECOND_STREAK_FREEZE",
+319,326c255
+<           "items": [
+<             {
+<               "amount": 6,
+<               "itemType": "ENERGY"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 9
+---
+>           "itemId": "STREAK_FREEZE"
+329d257
+<           "category": "DAILY_QUEST_DEFAULT",
+331c259
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_DEFAULT_HARD_EXERCISE_XP_CARD",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-STREAK_FREEZE",
+333,368c261
+<           "items": [
+<             {
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 0
+<         },
+<         {
+<           "category": "DAILY_QUEST_DEFAULT",
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_DEFAULT_GEM_ADS",
+<           "isAdReward": true,
+<           "items": [
+<             {
+<               "amount": 25,
+<               "itemType": "GEM"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 1
+<         },
+<         {
+<           "category": "DAILY_QUEST_DEFAULT",
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_DEFAULT_ENERGY_ADS",
+<           "isAdReward": true,
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "ENERGY"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 1
+---
+>           "itemId": "STREAK_FREEZE"
+371d263
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+373c265
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_GEM",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-xp_boost_stackable",
+375,382c267
+<           "items": [
+<             {
+<               "amount": 4,
+<               "itemType": "GEM"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 300
+---
+>           "itemId": "xp_boost_stackable"
+385d269
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+387c271
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_ONE_POINT_FIVE_XP_BOOST",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-TIMER_BOOST",
+389,396c273
+<           "items": [
+<             {
+<               "amount": 20,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 495
+---
+>           "itemId": "TIMER_BOOST"
+399d275
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+401c277
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_DOUBLE_XP_BOOST",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-in_lesson_retry",
+403,410c279
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "DOUBLE_XP_BOOST"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 145
+---
+>           "itemId": "in_lesson_retry"
+413c282
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+---
+>           "amount": 11,
+415,424c284,286
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_TRIPLE_XP_BOOST",
+<           "isAdReward": false,
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "TRIPLE_XP_BOOST"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 60
+---
+>           "currency": "GEMS",
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-AD_REWARD_CHEST-GEMS",
+>           "isAdReward": false
+427d288
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+429c290
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_HARD_EXERCISE_XP_CARD",
+---
+>           "id": "DAILY_QUEST_FIRST-29b1e41a_abac_3c07_8825_3fe9c99fd426-in_lesson_skip",
+431,466c292
+<           "items": [
+<             {
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 0
+<         },
+<         {
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_GEM_ADS",
+<           "isAdReward": true,
+<           "items": [
+<             {
+<               "amount": 25,
+<               "itemType": "GEM"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 1
+<         },
+<         {
+<           "category": "DAILY_QUEST_TOP_FIVE_LEAGUES",
+<           "consumed": false,
+<           "id": "DAILY_QUEST_FIRST_TIERED_CHEST-e6f9e94e_530d_3455_9fcc_4c47ae480d17-DAILY_QUEST_TOP_FIVE_LEAGUES_ENERGY_ADS",
+<           "isAdReward": true,
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "ENERGY"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_RARE",
+<           "weight": 1
+---
+>           "itemId": "in_lesson_skip"
+474a301
+>           "amount": 14,
+476,478c303,305
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_retry",
+<           "isAdReward": false,
+<           "itemId": "in_lesson_retry"
+---
+>           "currency": "GEMS",
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-AD_REWARD_CHEST-GEMS",
+>           "isAdReward": false
+480a308
+>           "amount": 10,
+482,484c310,312
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_skip_and_retry",
+<           "isAdReward": false,
+<           "itemId": "in_lesson_skip_and_retry"
+---
+>           "currency": "GEMS",
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-BASE_CHEST-GEMS",
+>           "isAdReward": false
+488c316
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-xp_boost_stackable",
+---
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-STREAK_FREEZE",
+490c318
+<           "itemId": "xp_boost_stackable"
+---
+>           "itemId": "STREAK_FREEZE"
+493d320
+<           "amount": 14,
+495,497c322,324
+<           "currency": "GEMS",
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-AD_REWARD_CHEST-GEMS",
+<           "isAdReward": false
+---
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-xp_boost_stackable",
+>           "isAdReward": false,
+>           "itemId": "xp_boost_stackable"
+501c328
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-STREAK_FREEZE",
+---
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_skip",
+503c330
+<           "itemId": "STREAK_FREEZE"
+---
+>           "itemId": "in_lesson_skip"
+507c334
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_skip",
+---
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_retry",
+509c336
+<           "itemId": "in_lesson_skip"
+---
+>           "itemId": "in_lesson_retry"
+512d338
+<           "amount": 10,
+514,516c340,342
+<           "currency": "GEMS",
+<           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-BASE_CHEST-GEMS",
+<           "isAdReward": false
+---
+>           "id": "DAILY_QUEST_SECOND-47b55f81_74bd_311c_9bfe_f8f89571c99b-in_lesson_skip_and_retry",
+>           "isAdReward": false,
+>           "itemId": "in_lesson_skip_and_retry"
+658c484
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_retry",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-xp_boost_15",
+660c486
+<           "itemId": "in_lesson_retry"
+---
+>           "itemId": "xp_boost_15"
+664c490
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_skip",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-xp_boost_stackable",
+666c492
+<           "itemId": "in_lesson_skip"
+---
+>           "itemId": "xp_boost_stackable"
+669c495
+<           "amount": 14,
+---
+>           "amount": 11,
+672c498
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-BASE_CHEST-GEMS",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-AD_REWARD_CHEST-GEMS",
+677c503
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-xp_boost_stackable",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_retry",
+679c505
+<           "itemId": "xp_boost_stackable"
+---
+>           "itemId": "in_lesson_retry"
+683c509
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-xp_boost_15",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-STREAK_FREEZE",
+685c511
+<           "itemId": "xp_boost_15"
+---
+>           "itemId": "STREAK_FREEZE"
+687a514
+>           "amount": 14,
+689,691c516,518
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-STREAK_FREEZE",
+<           "isAdReward": false,
+<           "itemId": "STREAK_FREEZE"
+---
+>           "currency": "GEMS",
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-BASE_CHEST-GEMS",
+>           "isAdReward": false
+695c522
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_skip_and_retry",
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_skip",
+697c524
+<           "itemId": "in_lesson_skip_and_retry"
+---
+>           "itemId": "in_lesson_skip"
+700d526
+<           "amount": 11,
+702,704c528,530
+<           "currency": "GEMS",
+<           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-AD_REWARD_CHEST-GEMS",
+<           "isAdReward": false
+---
+>           "id": "DAILY_QUEST_THIRD-613e4d9d_7ebf_353d_a0ed_6e5aa0e4f777-in_lesson_skip_and_retry",
+>           "isAdReward": false,
+>           "itemId": "in_lesson_skip_and_retry"
+787c613
+<           "amount": 30,
+---
+>           "amount": 10,
+790c616
+<           "id": "SKILL_COMPLETION_BALANCED-04e974c4_ecf9_317d_8f50_9cfa4f665908-2-GEMS",
+---
+>           "id": "SKILL_COMPLETION_BALANCED-04e974c4_ecf9_317d_8f50_9cfa4f665908-1-GEMS",
+794c620
+<           "amount": 10,
+---
+>           "amount": 30,
+797c623
+<           "id": "SKILL_COMPLETION_BALANCED-04e974c4_ecf9_317d_8f50_9cfa4f665908-1-GEMS",
+---
+>           "id": "SKILL_COMPLETION_BALANCED-04e974c4_ecf9_317d_8f50_9cfa4f665908-2-GEMS",
+846c672
+<           "amount": 10,
+---
+>           "amount": 3,
+848,849c674,675
+<           "currency": "GEMS",
+<           "id": "SHOP_REWARDED_VIDEO_BALANCED-b1623e1c_2393_3d7d_81d4_464e029c2364-CURRENCY_BUNDLE-GEMS",
+---
+>           "eligibleThreshold": 22,
+>           "id": "SHOP_REWARDED_VIDEO_BALANCED-b1623e1c_2393_3d7d_81d4_464e029c2364-shop_rv_energy_refill",
+853c679
+<           "amount": 3,
+---
+>           "amount": 10,
+855,856c681,682
+<           "eligibleThreshold": 22,
+<           "id": "SHOP_REWARDED_VIDEO_BALANCED-b1623e1c_2393_3d7d_81d4_464e029c2364-shop_rv_energy_refill",
+---
+>           "currency": "GEMS",
+>           "id": "SHOP_REWARDED_VIDEO_BALANCED-b1623e1c_2393_3d7d_81d4_464e029c2364-CURRENCY_BUNDLE-GEMS",
+903,909d728
+<           "amount": 5,
+<           "consumed": false,
+<           "currency": "GEMS",
+<           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-1-GEMS",
+<           "isAdReward": false
+<         },
+<         {
+917c736
+<           "amount": 5,
+---
+>           "amount": 0,
+919,920c738,739
+<           "eligibleThreshold": 15,
+<           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-4",
+---
+>           "currency": "GEMS",
+>           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-3-GEMS",
+930c749
+<           "amount": 0,
+---
+>           "amount": 5,
+933c752,759
+<           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-3-GEMS",
+---
+>           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-1-GEMS",
+>           "isAdReward": false
+>         },
+>         {
+>           "amount": 5,
+>           "consumed": false,
+>           "eligibleThreshold": 15,
+>           "id": "PATH_CHEST-3c9fba0f_d5bf_344b_8ea1_d4ca2801ddd9-4",
+943c769
+<           "amount": 5,
+---
+>           "amount": 15,
+946c772
+<           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-1-GEMS",
+---
+>           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-2-GEMS",
+950c776
+<           "amount": 15,
+---
+>           "amount": 0,
+953c779
+<           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-2-GEMS",
+---
+>           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-3-GEMS",
+957c783
+<           "amount": 0,
+---
+>           "amount": 5,
+960c786
+<           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-3-GEMS",
+---
+>           "id": "CAPSTONE_COMPLETION-c330a741_4469_3d44_9af8_cdfca6d8862e-1-GEMS",
+989c815
+<           "id": "NIGHT_OWL_CHEST-6efd675f_69dd_37be_b96e_dbc2066736a1-early_bird_xp_boost",
+---
+>           "id": "NIGHT_OWL_CHEST-6efd675f_69dd_37be_b96e_dbc2066736a1-general_xp_boost",
+991c817
+<           "itemId": "early_bird_xp_boost"
+---
+>           "itemId": "general_xp_boost"
+995c821
+<           "id": "NIGHT_OWL_CHEST-6efd675f_69dd_37be_b96e_dbc2066736a1-general_xp_boost",
+---
+>           "id": "NIGHT_OWL_CHEST-6efd675f_69dd_37be_b96e_dbc2066736a1-early_bird_xp_boost",
+997c823
+<           "itemId": "general_xp_boost"
+---
+>           "itemId": "early_bird_xp_boost"
+1461c1287
+<           "amount": 42,
+---
+>           "amount": 43,
+1464c1290
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_40_42-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS-GEMS",
+1468d1293
+<           "amount": 43,
+1470,1472c1295,1297
+<           "currency": "GEMS",
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_43_44-GEMS",
+<           "isAdReward": false
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-STREAK_FREEZE",
+>           "isAdReward": false,
+>           "itemId": "STREAK_FREEZE"
+1475c1300
+<           "amount": 36,
+---
+>           "amount": 30,
+1478c1303
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_35_37-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_30_32-GEMS",
+1482c1307
+<           "amount": 43,
+---
+>           "amount": 34,
+1485c1310
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_33_34-GEMS",
+1489c1314
+<           "amount": 30,
+---
+>           "amount": 48,
+1492c1317
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_30_32-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_45_50-GEMS",
+1496c1321
+<           "amount": 39,
+---
+>           "amount": 28,
+1499c1324
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_38_39-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_25_29-GEMS",
+1503c1328
+<           "amount": 48,
+---
+>           "amount": 42,
+1506c1331
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_45_50-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_40_42-GEMS",
+1510c1335
+<           "amount": 34,
+---
+>           "amount": 38,
+1513c1338
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_33_34-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_38_39-GEMS",
+1517c1342
+<           "amount": 26,
+---
+>           "amount": 36,
+1520c1345
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_25_29-GEMS",
+---
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_35_37-GEMS",
+1523a1349
+>           "amount": 43,
+1525,1527c1351,1353
+<           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-STREAK_FREEZE",
+<           "isAdReward": false,
+<           "itemId": "STREAK_FREEZE"
+---
+>           "currency": "GEMS",
+>           "id": "TIMED_PATH_CHEST-bf70c412_75cd_3c65_ae30_ad96d4bf7272-GEMS_43_44-GEMS",
+>           "isAdReward": false
+1822c1648
+<           "category": "DEFAULT",
+---
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+1824,1825c1650,1651
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ENERGY_ADS",
+<           "isAdReward": true,
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-PATH_CHEST_LOWER_LEAGUES_ENERGY",
+>           "isAdReward": false,
+1828c1654
+<               "amount": 10,
+---
+>               "amount": 9,
+1836c1662
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+---
+>           "category": "DEFAULT",
+1838c1664
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-PATH_CHEST_LOWER_LEAGUES_GEM",
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ENERGY",
+1842,1843c1668,1669
+<               "amount": 20,
+<               "itemType": "GEM"
+---
+>               "amount": 9,
+>               "itemType": "ENERGY"
+1850c1676
+<           "category": "DEFAULT",
+---
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+1852c1678
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-HARD_EXERCISE_XP_CARD",
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-PATH_CHEST_LOWER_LEAGUES_GEM",
+1856,1857c1682,1683
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 20,
+>               "itemType": "GEM"
+1861c1687
+<           "weight": 0
+---
+>           "weight": 1
+1866,1867c1692,1693
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ENERGY",
+<           "isAdReward": false,
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ENERGY_ADS",
+>           "isAdReward": true,
+1870c1696
+<               "amount": 9,
+---
+>               "amount": 10,
+1880,1881c1706,1707
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-GEM_ADS",
+<           "isAdReward": true,
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-GEM",
+>           "isAdReward": false,
+1884c1710
+<               "amount": 25,
+---
+>               "amount": 20,
+1894,1895c1720,1721
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-GEM",
+<           "isAdReward": false,
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-GEM_ADS",
+>           "isAdReward": true,
+1898c1724
+<               "amount": 20,
+---
+>               "amount": 25,
+1906c1732
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+---
+>           "category": "DEFAULT",
+1908c1734
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-PATH_CHEST_LOWER_LEAGUES_ENERGY",
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ONE_POINT_FIVE_XP_BOOST",
+1912,1913c1738,1739
+<               "amount": 9,
+<               "itemType": "ENERGY"
+---
+>               "amount": 10,
+>               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+1922c1748
+<           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-ONE_POINT_FIVE_XP_BOOST",
+---
+>           "id": "TIERED_PATH_CHEST-7b23d5d6_e6d8_34fd_b2a1_859a5eb47f8c-HARD_EXERCISE_XP_CARD",
+1926,1927c1752,1753
+<               "amount": 10,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+---
+>               "amount": 1,
+>               "itemType": "UNKNOWN"
+1931c1757
+<           "weight": 1
+---
+>           "weight": 0
+1955c1781
+<           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ONE_POINT_FIVE_XP_BOOST",
+---
+>           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-HARD_EXERCISE_XP_CARD",
+1959,1960c1785,1786
+<               "amount": 10,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+---
+>               "amount": 1,
+>               "itemType": "UNKNOWN"
+1964c1790
+<           "weight": 7
+---
+>           "weight": 0
+1969c1795
+<           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-HARD_EXERCISE_XP_CARD",
+---
+>           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ENERGY",
+1973,1974c1799,1800
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 10,
+>               "itemType": "ENERGY"
+1978c1804
+<           "weight": 0
+---
+>           "weight": 1
+1983c1809
+<           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-GEM_ADS",
+---
+>           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ENERGY_ADS",
+1987,1988c1813,1814
+<               "amount": 25,
+<               "itemType": "GEM"
+---
+>               "amount": 10,
+>               "itemType": "ENERGY"
+1997,1998c1823,1824
+<           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ENERGY",
+<           "isAdReward": false,
+---
+>           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-GEM_ADS",
+>           "isAdReward": true,
+2001,2002c1827,1828
+<               "amount": 10,
+<               "itemType": "ENERGY"
+---
+>               "amount": 25,
+>               "itemType": "GEM"
+2011,2012c1837,1838
+<           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ENERGY_ADS",
+<           "isAdReward": true,
+---
+>           "id": "IMU_TIERED_PATH_CHEST-541eade8_32d2_3da7_b9a2_a9962573da53-ONE_POINT_FIVE_XP_BOOST",
+>           "isAdReward": false,
+2016c1842
+<               "itemType": "ENERGY"
+---
+>               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+2020c1846
+<           "weight": 1
+---
+>           "weight": 7
+2031,2032c1857,1858
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-GEM",
+<           "isAdReward": false,
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-GEM_ADS",
+>           "isAdReward": true,
+2035c1861
+<               "amount": 110,
+---
+>               "amount": 50,
+2043,2056d1868
+<           "category": "DEFAULT",
+<           "consumed": false,
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-DOUBLE_XP_BOOST",
+<           "isAdReward": false,
+<           "items": [
+<             {
+<               "amount": 20,
+<               "itemType": "DOUBLE_XP_BOOST"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_MEGA",
+<           "weight": 1
+<         },
+<         {
+2073,2074c1885,1886
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-GEM_ADS",
+<           "isAdReward": true,
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-DOUBLE_XP_BOOST",
+>           "isAdReward": false,
+2077,2078c1889,1890
+<               "amount": 50,
+<               "itemType": "GEM"
+---
+>               "amount": 20,
+>               "itemType": "DOUBLE_XP_BOOST"
+2085c1897
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+---
+>           "category": "DEFAULT",
+2087c1899
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-PATH_CHEST_LOWER_LEAGUES_DOUBLE_XP_BOOST",
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-TRIPLE_XP_BOOST",
+2092c1904
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "itemType": "TRIPLE_XP_BOOST"
+2099c1911
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+---
+>           "category": "DEFAULT",
+2101c1913
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-PATH_CHEST_LOWER_LEAGUES_GEM",
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-GEM",
+2115c1927
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-TRIPLE_XP_BOOST",
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-UNLIMITED_ENERGY",
+2119,2120c1931,1932
+<               "amount": 10,
+<               "itemType": "TRIPLE_XP_BOOST"
+---
+>               "amount": 5,
+>               "itemType": "UNKNOWN"
+2127c1939
+<           "category": "DEFAULT",
+---
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+2129c1941
+<           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-UNLIMITED_ENERGY",
+---
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-PATH_CHEST_LOWER_LEAGUES_DOUBLE_XP_BOOST",
+2133,2134c1945,1946
+<               "amount": 5,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 10,
+>               "itemType": "DOUBLE_XP_BOOST"
+2152a1965,1978
+>         },
+>         {
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+>           "consumed": false,
+>           "id": "TIERED_TIMED_PATH_CHEST-f93661c5_b6b5_3874_9983_72b9e011b59e-PATH_CHEST_LOWER_LEAGUES_GEM",
+>           "isAdReward": false,
+>           "items": [
+>             {
+>               "amount": 110,
+>               "itemType": "GEM"
+>             }
+>           ],
+>           "rewardType": "TIERED_CHEST_MEGA",
+>           "weight": 1
+2162,2163c1988,1989
+<           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-WRITING_XP_CARD",
+<           "isAdReward": false,
+---
+>           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-GEM_ADS",
+>           "isAdReward": true,
+2166,2167c1992,1993
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 25,
+>               "itemType": "GEM"
+2171c1997
+<           "weight": 0
+---
+>           "weight": 1
+2176,2177c2002,2003
+<           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-ENERGY_ADS",
+<           "isAdReward": true,
+---
+>           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-ENERGY",
+>           "isAdReward": false,
+2204,2205c2030,2031
+<           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-ENERGY",
+<           "isAdReward": false,
+---
+>           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-ENERGY_ADS",
+>           "isAdReward": true,
+2232,2233c2058,2059
+<           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-GEM_ADS",
+<           "isAdReward": true,
+---
+>           "id": "IMU_TIERED_TIMED_PATH_CHEST-5e5a5d21_1c73_375c_a760_40aca75f97bf-WRITING_XP_CARD",
+>           "isAdReward": false,
+2236,2237c2062,2063
+<               "amount": 25,
+<               "itemType": "GEM"
+---
+>               "amount": 1,
+>               "itemType": "UNKNOWN"
+2241c2067
+<           "weight": 1
+---
+>           "weight": 0
+2251a2078,2091
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-UNLIMITED_ENERGY",
+>           "isAdReward": false,
+>           "items": [
+>             {
+>               "amount": 5,
+>               "itemType": "UNKNOWN"
+>             }
+>           ],
+>           "rewardType": "TIERED_CHEST_EPIC",
+>           "weight": 1
+>         },
+>         {
+>           "category": "DEFAULT",
+>           "consumed": false,
+2278c2118
+<           "category": "DEFAULT",
+---
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+2280c2120
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-DOUBLE_XP_BOOST",
+---
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-PATH_CHEST_LOWER_LEAGUES_ONE_POINT_FIVE_XP_BOOST",
+2285c2125
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+2294c2134
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-ONE_POINT_FIVE_XP_BOOST",
+---
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-DOUBLE_XP_BOOST",
+2298,2299c2138,2139
+<               "amount": 20,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+---
+>               "amount": 10,
+>               "itemType": "DOUBLE_XP_BOOST"
+2306c2146
+<           "category": "DEFAULT",
+---
+>           "category": "PATH_CHEST_LOWER_LEAGUES",
+2308c2148
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-GEM",
+---
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-PATH_CHEST_LOWER_LEAGUES_GEM",
+2322c2162
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-UNLIMITED_ENERGY",
+---
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-ONE_POINT_FIVE_XP_BOOST",
+2326,2327c2166,2167
+<               "amount": 5,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 20,
+>               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+2334c2174
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+---
+>           "category": "DEFAULT",
+2336c2176
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-PATH_CHEST_LOWER_LEAGUES_GEM",
+---
+>           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-GEM",
+2346,2359d2185
+<         },
+<         {
+<           "category": "PATH_CHEST_LOWER_LEAGUES",
+<           "consumed": false,
+<           "id": "FIRST_TIERED_PATH_CHEST-b65c105d_b6e1_36d2_a054_ec57439d575e-PATH_CHEST_LOWER_LEAGUES_ONE_POINT_FIVE_XP_BOOST",
+<           "isAdReward": false,
+<           "items": [
+<             {
+<               "amount": 10,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+<             }
+<           ],
+<           "rewardType": "TIERED_CHEST_EPIC",
+<           "weight": 1
+2383c2209
+<           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-DOUBLE_XP_BOOST",
+---
+>           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-HARD_EXERCISE_XP_CARD",
+2387,2388c2213,2214
+<               "amount": 10,
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "amount": 1,
+>               "itemType": "UNKNOWN"
+2392c2218
+<           "weight": 5
+---
+>           "weight": 0
+2397,2398c2223,2224
+<           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-HARD_EXERCISE_XP_CARD",
+<           "isAdReward": false,
+---
+>           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-GEM_ADS",
+>           "isAdReward": true,
+2401,2402c2227,2228
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 50,
+>               "itemType": "GEM"
+2406c2232
+<           "weight": 0
+---
+>           "weight": 1
+2411c2237
+<           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-ONE_POINT_FIVE_XP_BOOST",
+---
+>           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-DOUBLE_XP_BOOST",
+2415,2416c2241,2242
+<               "amount": 20,
+<               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+---
+>               "amount": 10,
+>               "itemType": "DOUBLE_XP_BOOST"
+2425,2426c2251,2252
+<           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-GEM_ADS",
+<           "isAdReward": true,
+---
+>           "id": "IMU_FIRST_TIERED_PATH_CHEST-bdaf2354_9891_3caa_a9c8_8238dc83cb24-ONE_POINT_FIVE_XP_BOOST",
+>           "isAdReward": false,
+2429,2430c2255,2256
+<               "amount": 50,
+<               "itemType": "GEM"
+---
+>               "amount": 20,
+>               "itemType": "ONE_POINT_FIVE_XP_BOOST"
+2434c2260
+<           "weight": 1
+---
+>           "weight": 5
+2444c2270
+<           "id": "FOR_YOU_TIERED_CHEST-34af19d3_35d3_3bb4_b128_bff248584cfb-GEM",
+---
+>           "id": "FOR_YOU_TIERED_CHEST-34af19d3_35d3_3bb4_b128_bff248584cfb-DOUBLE_XP_BOOST",
+2448,2449c2274,2275
+<               "amount": 125,
+<               "itemType": "GEM"
+---
+>               "amount": 10,
+>               "itemType": "DOUBLE_XP_BOOST"
+2458c2284
+<           "id": "FOR_YOU_TIERED_CHEST-34af19d3_35d3_3bb4_b128_bff248584cfb-DOUBLE_XP_BOOST",
+---
+>           "id": "FOR_YOU_TIERED_CHEST-34af19d3_35d3_3bb4_b128_bff248584cfb-GEM",
+2462,2463c2288,2289
+<               "amount": 10,
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "amount": 125,
+>               "itemType": "GEM"
+2524c2350
+<           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-TRIPLE_XP_BOOST",
+---
+>           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-UNLIMITED_ENERGY",
+2528,2529c2354,2355
+<               "amount": 10,
+<               "itemType": "TRIPLE_XP_BOOST"
+---
+>               "amount": 5,
+>               "itemType": "UNKNOWN"
+2538c2364
+<           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-UNLIMITED_ENERGY",
+---
+>           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-GEM",
+2542,2543c2368,2369
+<               "amount": 5,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 115,
+>               "itemType": "GEM"
+2552c2378
+<           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-GEM",
+---
+>           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-DOUBLE_XP_BOOST",
+2556,2557c2382,2383
+<               "amount": 115,
+<               "itemType": "GEM"
+---
+>               "amount": 20,
+>               "itemType": "DOUBLE_XP_BOOST"
+2566c2392
+<           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-DOUBLE_XP_BOOST",
+---
+>           "id": "PERFECT_STREAK_WEEK_CHALLENGE_CHEST_REWARD-6030faef_8ac9_3de3_ae13_6d74c3fccd5a-TRIPLE_XP_BOOST",
+2570,2571c2396,2397
+<               "amount": 20,
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "amount": 10,
+>               "itemType": "TRIPLE_XP_BOOST"
+2586c2412
+<           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-WRITING_XP_CARD",
+---
+>           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-GEM",
+2590,2591c2416,2417
+<               "amount": 1,
+<               "itemType": "UNKNOWN"
+---
+>               "amount": 120,
+>               "itemType": "GEM"
+2595c2421
+<           "weight": 0
+---
+>           "weight": 1
+2600c2426
+<           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-GEM",
+---
+>           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-TRIPLE_XP_BOOST",
+2604,2605c2430,2431
+<               "amount": 120,
+<               "itemType": "GEM"
+---
+>               "amount": 10,
+>               "itemType": "TRIPLE_XP_BOOST"
+2614c2440
+<           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-DOUBLE_XP_BOOST",
+---
+>           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-UNLIMITED_ENERGY",
+2618,2619c2444,2445
+<               "amount": 20,
+<               "itemType": "DOUBLE_XP_BOOST"
+---
+>               "amount": 5,
+>               "itemType": "UNKNOWN"
+2628c2454
+<           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-UNLIMITED_ENERGY",
+---
+>           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-WRITING_XP_CARD",
+2632c2458
+<               "amount": 5,
+---
+>               "amount": 1,
+2637c2463
+<           "weight": 1
+---
+>           "weight": 0
+2642c2468
+<           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-TRIPLE_XP_BOOST",
+---
+>           "id": "STREAK_EXTENSION_TIERED_CHEST-66cd9b8e_0100_3604_8c6e_deb987969a38-DOUBLE_XP_BOOST",
+2646,2647c2472,2473
+<               "amount": 10,
+<               "itemType": "TRIPLE_XP_BOOST"
+---
+>               "amount": 20,
+>               "itemType": "DOUBLE_XP_BOOST"
+4828,4834d4653
+<           "consumed": false,
+<           "id": "EXTERNAL_PARTNER_EVENT_POKEMON-pokemon_partner_event_2026-avatar_skin_pokemon_partner_event_day_1",
+<           "isAdReward": false,
+<           "item_id": "avatar_skin_pokemon_partner_event_day_1",
+<           "rewardType": "AVATAR_SKIN"
+<         },
+<         {
+5063c4882
+<       "expirationEpochTime": 1796400517283,
+---
+>       "expirationEpochTime": 1796411780300,
+5068a4888,4895
+>     },
+>     {
+>       "expectedExpirationDate": 0,
+>       "expirationEpochTime": 1796411780300,
+>       "id": "avatar_skin_pokemon_partner_event_day_1",
+>       "purchaseDate": 1796411780,
+>       "purchaseId": "bb6610aea7ffa316e4ce8bf2ee29d471",
+>       "purchasePrice": 0
+5075c4902
+<     "length": 1,
+---
+>     "length": 2,
+5078c4905
+<     "updatedTimestamp": 1796299200,
+---
+>     "updatedTimestamp": 1796385600,
+5089c4916
+<   "totalXp": 11,
+---
+>   "totalXp": 36,
+5142c4969
+<     "num_sessions_completed": 1.0,
+---
+>     "num_sessions_completed": 2.0,
+5144c4971
+<     "streak": 1.0,
+---
+>     "streak": 2.0,
+5149c4976
+<     "utc_offset": 1.0
+---
+>     "utc_offset": 0.0
+5159a4987,4992
+>     },
+>     {
+>       "eventType": "LESSON",
+>       "skillId": "d0cda53d3a25f20bee17802e2b220fa5",
+>       "time": 1796411728,
+>       "xp": 25
+
+===== files/res/v2/users/14496568885615/user_streak_states.json =====
+4,6c4,6
+<       "endDate": "2026-12-03",
+<       "lastExtendedDate": "2026-12-03",
+<       "length": 1,
+---
+>       "endDate": "2026-12-04",
+>       "lastExtendedDate": "2026-12-04",
+>       "length": 2,
+11,12c11,12
+<       "endDate": "2026-12-03",
+<       "length": 1,
+---
+>       "endDate": "2026-12-04",
+>       "length": 2,
+
+===== files/res/v2/perfect_streak/14496568885615/perfect_streak_data.json =====
+8c8
+<         "endDate": "2026-12-03",
+---
+>         "endDate": "2026-12-04",
+
+===== files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/summary.json =====
+577c577
+<         "finishedLessons": 1,
+---
+>         "finishedLessons": 2,
+1905c1905
+<   "xp": 11
+---
+>   "xp": 36
+

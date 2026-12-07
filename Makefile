@@ -22,6 +22,8 @@ PKG = $(if $(strip $(PACKAGE)),$(strip $(PACKAGE)),$(shell $(TOOLBOX) sh -c "aap
 .PHONY: install-app print-package setup-frida build-emulator push-emulator pull-emulator
 .PHONY: get-ui emulator-logs toolbox-logs app-logs capture-app
 .PHONY: launch-app kill-app frida-run frida-log
+.PHONY: device-state acquire capture-utc diff-dumps poll-user capture-queue
+.PHONY: set-clock set-tz reset-time
 .PHONY: obs-up obs-down obs-reset obs-status obs-logs grafana-logs db-logs db-shell snapshot
 
 help:
@@ -56,6 +58,17 @@ help:
 	@echo "  frida-log      - frida-run, teeing output to a timestamped log file"
 	@echo "  emulator-logs  - Follow emulator container logs"
 	@echo "  toolbox-logs   - Follow toolbox container logs"
+	@echo
+	@echo "Scenario capture (forensic runs):"
+	@echo "  device-state   - Show device clock / timezone / auto-time vs host (skew check)"
+	@echo "  acquire        - Snapshot the app sandbox to \$$(RUNTIME_DIR)/dumps (LABEL=... to tag)"
+	@echo "  capture-utc    - Full-window UTC logcat (main+crash+events) to a file (LABEL=...)"
+	@echo "  diff-dumps     - Diff the two newest dumps through DIFF_NOISE (A=/B= to pin)"
+	@echo "  capture-queue  - Carve the outbound sync queue (bodies + streak datetime) from a dump (DUMP=... to pin)"
+	@echo "  poll-user      - Poll the public profile for a server time anchor (POLL_USER=$(POLL_USER))"
+	@echo "  set-clock      - Offset device clock off true time for P2 (CLOCK_OFFSET='-1 hour')"
+	@echo "  set-tz         - Change device timezone for P4, clock intact (ZONE=Etc/GMT+1)"
+	@echo "  reset-time     - Restore honest clock + GMT timezone (run between scenario runs)"
 	@echo
 	@echo "Observability (Postgres + Grafana -- separate stack):"
 	@echo "  obs-up         - Start Postgres + Grafana (Grafana on :3000 by default)"
@@ -178,7 +191,7 @@ clear-logs:
 # ---------------------------------------------------------------------------
 get-ui:
 	@echo "[+] Mirroring emulator screen..."
-	@scrcpy -s localhost:5555 --no-audio
+	@scrcpy -s localhost:5555
 
 get-ui-server:
 	@echo "[+] Mirroring emulator screen (server only)..."
@@ -237,6 +250,129 @@ frida-log: runtime-dirs
 	@LOGFILE="$(RUNTIME_DIR)/frida/frida-$$(date +%Y%m%d-%H%M%S).log"; \
 		docker compose exec -T toolbox frida -U -f $(PKG) \
 		-l /workspace/$(FRIDA_SCRIPT) 2>&1 | tee "$$LOGFILE"
+
+# ---------------------------------------------------------------------------
+# Scenario capture: reusable steps for the forensic runs (baseline + P1..P5).
+# All device-side; host-side value extraction stays a separate step because the
+# pulled files are root-owned -- but `acquire` chmods the copy world-readable so
+# that step no longer needs sudo.
+# ---------------------------------------------------------------------------
+
+# Device clock / timezone / auto-time, next to host time -- the skew check.
+device-state:
+	@$(TOOLBOX) sh -lc 'S="$(EMULATOR_SERIAL)"; \
+		echo "host_utc       : $$(date -u)"; \
+		echo "device_utc     : $$(adb -s $$S shell date -u | tr -d "\r")"; \
+		echo "device_epoch   : $$(adb -s $$S shell date -u +%s | tr -d "\r")"; \
+		echo "auto_time      : $$(adb -s $$S shell settings get global auto_time | tr -d "\r")"; \
+		echo "auto_time_zone : $$(adb -s $$S shell settings get global auto_time_zone | tr -d "\r")"; \
+		echo "timezone       : $$(adb -s $$S shell getprop persist.sys.timezone | tr -d "\r")"'
+
+# Snapshot the app sandbox: listing + sha256 manifest + a full pull.
+# `make acquire LABEL=p1-before` tags the dump dir. The pulled copy is chmodded
+# world-readable so later jq/sqlite reads need no sudo (the sha256 manifest is
+# taken from the device, before the chmod, so provenance is unaffected).
+acquire: runtime-dirs
+	@$(TOOLBOX) sh -lc 'set -e; PKG="$(PKG)"; S="$(EMULATOR_SERIAL)"; \
+		adb -s "$$S" root >/dev/null 2>&1 || true; adb -s "$$S" wait-for-device >/dev/null 2>&1 || true; \
+		L="$(if $(strip $(LABEL)),$(strip $(LABEL))-,)"; \
+		D=/runtime/dumps/$(DUMP_PREFIX)-$${L}$$(date -u +%Y%m%d-%H%M%S); mkdir -p "$$D"; \
+		echo "[+] Acquiring $$PKG -> $$D"; \
+		adb -s "$$S" shell "ls -laR /data/data/$$PKG" > "$$D/listing.txt"; \
+		adb -s "$$S" shell "find /data/data/$$PKG -type f -exec sha256sum {} +" > "$$D/sha256.txt"; \
+		adb -s "$$S" pull -a /data/data/$$PKG "$$D/data" >/dev/null; \
+		chmod -R a+rX "$$D" 2>/dev/null || true; \
+		echo "[+] Done: $$D ($$(wc -l < "$$D/sha256.txt") files)"'
+
+# Full-window logcat in UTC (main+crash+events), NOT pid-filtered, so app launch
+# through post-lesson sync is all in frame. Ctrl-C to stop. `LABEL=...` tags it.
+capture-utc: runtime-dirs
+	@$(TOOLBOX) sh -lc 'PKG="$(PKG)"; S="$(EMULATOR_SERIAL)"; \
+		L="$(if $(strip $(LABEL)),$(strip $(LABEL))-,)"; \
+		F=/runtime/logcat/$$PKG-$${L}$$(date -u +%Y%m%d-%H%M%S)-UTC.log; \
+		echo "[+] Capturing UTC logcat (main+crash+events) -> $$F   [Ctrl-C to stop]"; \
+		adb -s "$$S" logcat -b main,crash,events -v threadtime,UTC | tee "$$F"'
+
+# Diff the two newest dumps (or A=/B= to pin) through DIFF_NOISE, with the
+# raw-resources lesson blobs filtered out -- the user-data change signal.
+diff-dumps:
+	@cd $(RUNTIME_DIR)/dumps; \
+		A="$(if $(strip $(A)),$(strip $(A)),$$(ls -1dt $(DUMP_PREFIX)-*/ | sed -n 2p))"; \
+		B="$(if $(strip $(B)),$(strip $(B)),$$(ls -1dt $(DUMP_PREFIX)-*/ | sed -n 1p))"; \
+		A="$${A%/}"; B="$${B%/}"; \
+		echo "[+] A(before)=$$A   B(after)=$$B"; \
+		ta=$$(mktemp); tb=$$(mktemp); \
+		grep -vE "$(DIFF_NOISE)" "$$A/sha256.txt" | grep -v raw-resources | awk '{print $$2,$$1}' | sort > "$$ta"; \
+		grep -vE "$(DIFF_NOISE)" "$$B/sha256.txt" | grep -v raw-resources | awk '{print $$2,$$1}' | sort > "$$tb"; \
+		diff "$$ta" "$$tb" || true; \
+		rm -f "$$ta" "$$tb"
+
+# Carve the outbound sync queue from a dump. Committed rows are usually empty (the
+# POST flushes fast), but the WAL frames retain the request bodies + the
+# xp-summaries update, incl. lastStreakUpdatedDateTime (time + zoneOffset) -- the
+# time-anchor payload. Pin a dir with DUMP=<name>, else the newest. Counts run on a
+# throwaway copy; the carve reads the PRISTINE -wal (sqlite RW would checkpoint it
+# away), so the dump stays intact for re-runs. Needs host sqlite3 + strings.
+capture-queue:
+	@cd $(RUNTIME_DIR)/dumps; \
+		D="$(if $(strip $(DUMP)),$(strip $(DUMP)),$$(ls -1dt $(DUMP_PREFIX)-*/ | sed -n 1p))"; \
+		D="$${D%/}"; Q="$$D/data/databases"; \
+		echo "[+] queue carve <- $$D"; \
+		tmp=$$(mktemp -d); \
+		for b in queued-requests pending-updates; do \
+			[ -f "$$Q/$$b" ] || continue; \
+			cp "$$Q/$$b"* "$$tmp/" 2>/dev/null; \
+			echo "=== $$b committed rows (WAL-applied):"; \
+			for t in $$(sqlite3 "$$tmp/$$b" "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'android_%';" 2>/dev/null); do \
+				printf '    %-30s %s\n' "$$t" "$$(sqlite3 "$$tmp/$$b" "SELECT COUNT(*) FROM $$t;" 2>/dev/null)"; \
+			done; \
+		done; \
+		rm -rf "$$tmp"; \
+		echo "=== outbound requests (carved from pristine queued-requests-wal):"; \
+		strings -n 4 "$$Q"/queued-requests-wal 2>/dev/null | grep -aE 'https?://|"experimentId"|"userId"' | sort -u | head -40; \
+		echo "=== xp-summaries streak datetime (decoded from pristine pending-updates-wal):"; \
+		python3 -I $(CURDIR)/scripts/decode-streak-dt.py "$$Q"/pending-updates-wal 2>/dev/null || \
+		  strings -n 2 "$$Q"/pending-updates-wal 2>/dev/null | grep -aE '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]|zoneOffset|lastStreakUpdatedDateTime' | sort -u | head -40
+
+# Poll the public profile for the server-side time anchor (Date header) + streak.
+poll-user:
+	@H=$$(mktemp); J=$$(mktemp); \
+		curl -sS -D "$$H" -o "$$J" \
+			-H 'User-Agent: ccf-uva-duolingo-poller/1.0 (research on own test accounts)' \
+			"$(POLL_ENDPOINT)$(POLL_USER)"; \
+		echo "[+] $(POLL_USER)  server Date: $$(grep -i '^date:' "$$H" | tr -d '\r')"; \
+		jq '.users[0]|{streak,totalXp,streakStart:.streakData.currentStreak.startDate,streakEnd:.streakData.currentStreak.endDate,active15:.hasRecentActivity15}' "$$J"; \
+		rm -f "$$H" "$$J"
+
+# Set the device clock off true time (P2). CLOCK_OFFSET is any `date -d` expression;
+# default "-1 hour". Disables auto_time first. Revert with `make reset-time`.
+set-clock:
+	@$(TOOLBOX) sh -lc 'S="$(EMULATOR_SERIAL)"; adb -s $$S root >/dev/null 2>&1; \
+		O="$(if $(strip $(CLOCK_OFFSET)),$(CLOCK_OFFSET),-1 hour)"; \
+		adb -s $$S shell settings put global auto_time 0 >/dev/null; \
+		T=$$(date -u -d "$$O" +%m%d%H%M%Y.%S); \
+		adb -s $$S shell "date -u $$T" >/dev/null; \
+		echo "[+] device clock ($$O) -> $$(adb -s $$S shell date -u | tr -d "\r")"'
+
+# Set the device timezone (P4); the clock/instant is left untouched. ZONE default
+# Etc/GMT+1 (= UTC-1; Etc/GMT-1 = UTC+1). Disables auto_time_zone. NOTE: on the
+# emulator, re-enabling auto_time_zone does NOT restore the zone (no network tz
+# provider) -- use `make reset-time`, which sets GMT explicitly.
+set-tz:
+	@$(TOOLBOX) sh -lc 'S="$(EMULATOR_SERIAL)"; adb -s $$S root >/dev/null 2>&1; \
+		Z="$(if $(strip $(ZONE)),$(strip $(ZONE)),Etc/GMT+1)"; \
+		adb -s $$S shell settings put global auto_time_zone 0 >/dev/null; \
+		adb -s $$S shell service call alarm 3 s16 "$$Z" >/dev/null; \
+		echo "[+] device timezone -> $$(adb -s $$S shell getprop persist.sys.timezone | tr -d "\r")"'
+
+# Restore honest time between runs: set GMT explicitly (auto_time_zone alone will not
+# on the emulator) and turn auto_time/auto_time_zone back on so the clock re-syncs.
+reset-time:
+	@$(TOOLBOX) sh -lc 'S="$(EMULATOR_SERIAL)"; adb -s $$S root >/dev/null 2>&1; \
+		adb -s $$S shell service call alarm 3 s16 GMT >/dev/null; \
+		adb -s $$S shell settings put global auto_time_zone 1 >/dev/null; \
+		adb -s $$S shell settings put global auto_time 1 >/dev/null; \
+		echo "[+] reset: tz=$$(adb -s $$S shell getprop persist.sys.timezone | tr -d "\r") auto_time=$$(adb -s $$S shell settings get global auto_time | tr -d "\r") auto_tz=$$(adb -s $$S shell settings get global auto_time_zone | tr -d "\r")"'
 
 # ---------------------------------------------------------------------------
 # Observability stack: Postgres (poll store) + Grafana.

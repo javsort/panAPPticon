@@ -67,3 +67,23 @@ EMULATOR_SERIAL ?= emulator:5555
 
 # Frida instrumentation script launched by `make frida-run` / `make frida-log`.
 FRIDA_SCRIPT ?= frida/bypass.js
+
+# ---------------------------------------------------------------------------
+# Scenario acquisition / observability helpers
+# (make acquire / device-state / capture-utc / diff-dumps / poll-user)
+# ---------------------------------------------------------------------------
+
+# Prefix for sandbox-snapshot dump directories under $(RUNTIME_DIR)/dumps.
+DUMP_PREFIX ?= duo
+
+# Public-profile endpoint + default test user for `make poll-user`. The
+# response's Date header is the server clock -- the independent time anchor.
+POLL_ENDPOINT ?= https://www.duolingo.com/2017-06-30/users?username=
+POLL_USER     ?= kxdyVe0Q
+
+# Idle-churn / third-party paths excluded from `make diff-dumps` (ad & analytics
+# SDK caches, WALs, webview, ad-decision prefs; ironSource/Supersonic, Google
+# funding-choice). `raw-resources` lesson-content blobs are filtered separately by
+# the target. The sync-queue DBs (queued-requests / pending-updates) are NOT
+# filtered -- they are signal. ($$ escapes a literal $ for grep.)
+DIFF_NOISE ?= cache/okhttp/|cache/WebView/|cache/sentry/|cache/supersonicads/|supersonic_shared_preferen|__GOOGLE_FUNDING_CHOICE_SDK|datatransport\.events|pag_monitor\.db|ttopensdk\.db|AdjustIoActivityState|encrypt_statistics_file|excess_events/|androidx\.work\.workdb|com\.facebook\.ads|\.db-wal$$|\.db-shm$$|UnityAds|[Vv]ungle|admob|google_app_measurement|app_webview/|duolingo_ad_decision

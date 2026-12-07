@@ -1,0 +1,162 @@
+$ NOISE='cache/okhttp/|cache/WebView/|cache/sentry/|datatransport\.events|pag_monitor\.db|ttopensdk\.db|AdjustIoActivityState|encrypt_statistics_file|excess_events/|androidx\.work\.workdb|com\.facebook\.ads|\.db-wal$|\.db-shm$|UnityAds|[Vv]ungle|admob|google_app_measurement|app_webview/|duolingo_ad_decision'
+
+echo "### raw-resources (lesson content blobs) count only:"
+diff <(grep -vE "$NOISE" "$A/sha256.txt"|grep 'raw-resources'|awk '{print $2}'|sort) \
+     <(grep -vE "$NOISE" "$B/sha256.txt"|grep 'raw-resources'|awk '{print $2}'|sort) | grep -c '^>'
+
+echo "### USER-DATA SIGNAL (everything else that changed):"
+diff <(grep -vE "$NOISE" "$A/sha256.txt"|grep -v 'raw-resources'|awk '{print $2,$1}'|sort) \
+     <(grep -vE "$NOISE" "$B/sha256.txt"|grep -v 'raw-resources'|awk '{print $2,$1}'|sort)
+### raw-resources (lesson content blobs) count only:
+120
+### USER-DATA SIGNAL (everything else that changed):
+8a9
+> /data/data/com.duolingo/cache/queued-requests.lck e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+30,31c31,35
+< /data/data/com.duolingo/databases/pending-updates-shm fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb
+< /data/data/com.duolingo/databases/pending-updates-wal e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+---
+> /data/data/com.duolingo/databases/pending-updates-shm e59de1e02a1bfc4fcb1209a0d642950ef10b6bc3fb9901bafde88896b5ef4907
+> /data/data/com.duolingo/databases/pending-updates-wal 2b903f5e0f8005f7d475cf2e8e2ba74d927f7c18fbbdaf56ba75a056740ed5ab
+> /data/data/com.duolingo/databases/queued-requests f5d3de1503f1f2fde49c37923d8b20485ef255fb13d033537412771b4786b761
+> /data/data/com.duolingo/databases/queued-requests-shm 0ea5b490e32b260cc65f34f33e868a483bf169252c0fe0ba21eecd938eb0ebd0
+> /data/data/com.duolingo/databases/queued-requests-wal 589cfbb0b54e252fd9722531a2a29fb9db7a14675aac8dbe3ad45368825e1f58
+40a45,46
+> /data/data/com.duolingo/files/excess_challenge_responses/challenge_response_eviction_count.txt 5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+> /data/data/com.duolingo/files/excess_challenge_responses/challenge-response-store.db b9a8194b71a046e8c0eb30995827b582b4bea834f630a5df2483b778a7d7d8a4
+81,82c87,88
+< /data/data/com.duolingo/files/res/goals/progress/14496568885615/GMT/en.json 10356438c616c8615f1ac412690746dd0f00854852de5481b9389faeb1f9e48e
+< /data/data/com.duolingo/files/res/goals/quests/14496568885615.json 910178b657c03124992683871cadfda8131133ed9b362136ca756e89f6fc8b5f
+---
+> /data/data/com.duolingo/files/res/goals/progress/14496568885615/GMT/en.json 06c06f721e826b157b1363e3d593e1c98bbdef0bf8f159af5fc18055b44158af
+> /data/data/com.duolingo/files/res/goals/quests/14496568885615.json 0f922ffae8953cd238d6b890a19e0c5c05d3523b027390242c9e31a2342d7890
+90c96,97
+< /data/data/com.duolingo/files/res/v2/achievements/achievements_v4/local/users/14496568885615/achievements_v4_state.json 36b3e048e00c380e4473b2f5e41edec276573d90136a949c4c16dda6b2e242c7
+---
+> /data/data/com.duolingo/files/rest/2023-05-23/users/14496568885615/pending_reward_consumptions.json d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658
+> /data/data/com.duolingo/files/res/v2/achievements/achievements_v4/local/users/14496568885615/achievements_v4_state.json d8d3f22ac275d15956fd79d549f59257e3a307a60fa6cee696ded988a8e17d18
+96a104
+> /data/data/com.duolingo/files/res/v2/compressed/rest/2017-06-30/sessions/vcruEvvXrcdwOz1n.json 4b6d8dcd3e5250dd47832a794c3b53c92448688965c5c981bc21126baf816a04
+98c106
+< /data/data/com.duolingo/files/res/v2/feed-2/14496568885615/en/v2.json 61b5487a01ffe079d7e8c2ff5c11c9eb4f93d8340e28ba6b7e14f5216b963e1b
+---
+> /data/data/com.duolingo/files/res/v2/feed-2/14496568885615/en/v2.json be20bca102be5d9e91a63e3a3f8efd546ce63eae57e69a92522072e35fe9bc8e
+105c113,114
+< /data/data/com.duolingo/files/res/v2/leaderboards/7d9f5dd1-8423-491a-91f2-2532052038ce/users/14496568885615/leagues-state.json af9b30afae8a1e9685c2f3bba139149dae0f4e6768e67b3d6badf89ab81b3241
+---
+> /data/data/com.duolingo/files/res/v2/leaderboards/7d9f5dd1-8423-491a-91f2-2532052038ce/users/14496568885615/leagues-state.json 34e93570ead55c431c94f51be267362416a52894989ff8b756a2829bc3a8190b
+> /data/data/com.duolingo/files/res/v2/mistakes/users/14496568885615/courses/DUOLINGO_TLH_EN/enable-speaker/false/enable-mic/true/mistake-count.json 0f727338d804726c9ba28f03ff72fd78421e6f0e89c06daa0d77636dd0b36b8a
+107,108c116,117
+< /data/data/com.duolingo/files/res/v2/offlineManifest.json 5b1ab9cf935ecd8ff9d530e585415930675caa3ca94cf051134d9ec31d4b9d99
+< /data/data/com.duolingo/files/res/v2/perfect_streak/14496568885615/perfect_streak_data.json 9f95a49affbd16b1ce1929bbaeae075ada2ca8bb5618e447fe231c0bad72e91a
+---
+> /data/data/com.duolingo/files/res/v2/offlineManifest.json 178845198c2e15a1b7748deaedfe961bec80c15deb7ba7f30884e67c64b98f51
+> /data/data/com.duolingo/files/res/v2/perfect_streak/14496568885615/perfect_streak_data.json 03d8ae2786df5beacddb298ae2e602ef15ee30432dd082fff1454bd09aee650e
+113,114c122,124
+< /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/sections/a23014d44e3d3b3e4f202bf3b0b72dd1-0.json 817587ea792a1cf87af2f28d979a27c261f8301745ae41626dd896d3a313fee2
+< /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/summary.json 1575daffb2b860cc33f66202496b7b8cd0309c3d2c8ed8ef231f81e720cdd4f2
+---
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/sections/814fcb8c93ed7efefaac4ff0b4b3c591-1.json 126e1f5e9573bbc78b59cc891289f5661d70dce184f2ea210ea4f0a5d7ff1c4c
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/sections/a23014d44e3d3b3e4f202bf3b0b72dd1-0.json 26cef899a0f07a144cf0804945b82a34071283dc05353c58b378885fda3caf76
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/courses/DUOLINGO_TLH_EN/summary.json b25030034038dd66f62e3e48ae9e8844739e1ca22e5e1a634692fdf5b78746a3
+116c126,127
+< /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/experiments.json f6907c55279650f0bdeb70e883b47d814b509ca8723dfd7618fb36a8a405d1be
+---
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/en/kl/emaAvailability.json e5a4d3b6297bb8354e42685a9aa8d7b16e3d684646495bea65f7d261e5841120
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615/experiments.json 719b51499adc4f8f7ead7413850797cbb8638240396abc37261496d22c7a6b9c
+118c129
+< /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615.json ad0076ddf5480040a83a8fe97462889b1d5d1cc377d3cebb9f472b2f9865a9bc
+---
+> /data/data/com.duolingo/files/res/v2/rest/2017-06-30/users/14496568885615.json bd99496fc8260fa9ba290819044ef57657fcff7e6d3b57c88198ae5bb6b33a92
+133c144,145
+< /data/data/com.duolingo/files/res/v2/savedAccounts.json a9abbcb92b0cba776bbff5b63442ca13a3c0b6e3bbd75bd24418ee5ceb2c2228
+---
+> /data/data/com.duolingo/files/res/v2/rocks/users/14496568885615-widget-rocks.json 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+> /data/data/com.duolingo/files/res/v2/savedAccounts.json 25f6ab94cabddbab9c4b24c3e6606648b931d386fa7ec203bdd249e1ef10745b
+135c147
+< /data/data/com.duolingo/files/res/v2/session_resources_manifest dd972ab53bdf07ab2796890642c4b36f5a6c1ea03e391cd64189549a7ef95f16
+---
+> /data/data/com.duolingo/files/res/v2/session_resources_manifest ec4560b4808a39155357832a6b278b82d65c76a586b530b98b43dfdbd1a92c1a
+137c149
+< /data/data/com.duolingo/files/res/v2/users/14496568885615/user_streak_states.json 78f422ae617fbbd3c4fe146185b6fc90ece85e5793df6de79c9c2447fcdee864
+---
+> /data/data/com.duolingo/files/res/v2/users/14496568885615/user_streak_states.json 4b4c11e916137e7207cdd7ada9655230586f69b77634d43d222d26edbb074bd5
+139c151,153
+< /data/data/com.duolingo/files/res/v2/users/past_month/14496568885615/xpSummaries.json 2b24ee95ad222bc3762e1a31e4a80b8e1d6fc3372f79236c7efa4e766ef89a26
+---
+> /data/data/com.duolingo/files/res/v2/users/generic/14496568885615/2026-11-25-2027-01-06/xpSummaries.json 09f68d84e769f28b5fe3aa7b8202ba91819ebde55e25cee1f4477f010d20c1c6
+> /data/data/com.duolingo/files/res/v2/users/generic/14496568885615/2026-11-27-2026-12-03/xpSummaries.json 2b24ee95ad222bc3762e1a31e4a80b8e1d6fc3372f79236c7efa4e766ef89a26
+> /data/data/com.duolingo/files/res/v2/users/past_month/14496568885615/xpSummaries.json 09f68d84e769f28b5fe3aa7b8202ba91819ebde55e25cee1f4477f010d20c1c6
+150c164,165
+< /data/data/com.duolingo/shared_prefs/ab_prefs.xml 1efdfc20cc094751d3dc7a5f478524d4f3163d74280cb30c4028564ea28326e9
+---
+> /data/data/com.duolingo/shared_prefs/ab_prefs.xml 1cede4d7e4090d3d7eeb6e301db0949e7e35d012f8eda5d15e98c6efe79af362
+> /data/data/com.duolingo/shared_prefs/achievement_v4_temp_user_info:14496568885615.xml 6525279ebe8e7db8d4046199947dc819d9fe1e909e11df15cfb7064ed04172b6
+152a168
+> /data/data/com.duolingo/shared_prefs/android-grade:configuration.xml 3325d2a819fdd8062c2cdc48a09b995c9b012915bcdf88b1cf9742a7f057c793
+159a176
+> /data/data/com.duolingo/shared_prefs/combo_run_v2_14496568885615.xml bdfedaeb2c9b5f24d6e4c012c0dc824866eb869906cb4f96caa7694bdaad294d
+170c187
+< /data/data/com.duolingo/shared_prefs/com.google.android.gms.measurement.prefs.xml 0e8962297b2a7f45c48bea00a8c08d07b5eea32d73204da987d64c99205474b9
+---
+> /data/data/com.duolingo/shared_prefs/com.google.android.gms.measurement.prefs.xml b173b552a7efc9fb9b1edc100adf227dacd236f1de6ce6123e2474bc28c77824
+174c191,193
+< /data/data/com.duolingo/shared_prefs/DailyQuestPrefs:14496568885615.xml 7af220eb12ffc0d05a41f479d47bf1807fe29e2838ceb424f04089d45ad6ed00
+---
+> /data/data/com.duolingo/shared_prefs/current_session_end_screen.xml 3325d2a819fdd8062c2cdc48a09b995c9b012915bcdf88b1cf9742a7f057c793
+> /data/data/com.duolingo/shared_prefs/DailyQuestPrefs:14496568885615.xml 1a8c0874ef266482f7c6d1d27666978d9166c748d7eefaacdde904dd397e8d4f
+> /data/data/com.duolingo/shared_prefs/daily_session_count_state.xml d1245198e7dbfb24b8ddc1f4aa5046b384787defddaab7cada9e0772d1d9bd99
+179a199
+> /data/data/com.duolingo/shared_prefs/EarlyBirdPrefs:14496568885615.xml 543c1c57fa0cc25217c1d72fe8066f948ef88a12096c441bbe5a7de71127db31
+181c201,203
+< /data/data/com.duolingo/shared_prefs/energy_config_14496568885615.xml a501e8405d1c9b36aebdedbf33e4b7cc7e28ab627b58d336686b48cf4590cf4c
+---
+> /data/data/com.duolingo/shared_prefs/energy_config_14496568885615.xml bb7d553c5df9754d5e9b95bf7ea257bfbfb3eed03adb40ff0c3c70704d544536
+> /data/data/com.duolingo/shared_prefs/energy_regeneration_timer_state_UserId(id=14496568885615).xml bdbbfdeee39f44932567d7569c6341c65e3e7a4c8072771ee772d31f246d78d0
+> /data/data/com.duolingo/shared_prefs/ExperimentsAttemptedTreatmentsPrefs.xml 70d46e0231ae57524fbe20eae9554d3eb315a4fc4d6c00a4b96720713c859f96
+183a206
+> /data/data/com.duolingo/shared_prefs/first_day_sessions_state_14496568885615.xml 120556c7d19167729d75a9d512afea88ebc931354e3da68ccc95ca4babc8ffe9
+186c209,212
+< /data/data/com.duolingo/shared_prefs/InAppRatingState:14496568885615.xml 2088fdab93cb43ddc47cee621db2dad22e599677740f5889ded477ee8b7689c5
+---
+> /data/data/com.duolingo/shared_prefs/HealthPrefs.xml fbcd16bac2ea99f3f8df88125292a72df9b57aca0065ad36c25ef3aa5e5f5207
+> /data/data/com.duolingo/shared_prefs/hint_free_challenges_tracking_14496568885615_en_kl.xml 5af677fb8b8d71d4fd45a085fb6b683225cd35f2aa669699d1b88c57707ddd2e
+> /data/data/com.duolingo/shared_prefs/HintUtils.xml 6b9676ee39cd55380e7955ee25d391b7f4c1b8f46a3e9105199db2c59d787d3b
+> /data/data/com.duolingo/shared_prefs/InAppRatingState:14496568885615.xml 48ecc9cf3ce7ae39023ab55afb2a4230c59478266670db62e96533270cd91910
+187a214,217
+> /data/data/com.duolingo/shared_prefs/last_completed_session_14496568885615_language.xml 794a985a1e404968779e3e335aaa11ff620f8f3d8dd23ae340b0841d11b80788
+> /data/data/com.duolingo/shared_prefs/Leaderboards.xml 6ad9dc0a6133a61e8b92ab776eec77d8b69e73920aaea154db4a6169bbd66c65
+> /data/data/com.duolingo/shared_prefs/lesson_coach_counter.xml e0e7536979f732c713205acd0f4e4a025fcd44510e5f0c370fdeec05a2b236e4
+> /data/data/com.duolingo/shared_prefs/live_events_14496568885615_prefs.xml 91f4df99ba77db6cc2f507f20556b69ab726a3d992f41d453dd855e0ced0c3ca
+188a219
+> /data/data/com.duolingo/shared_prefs/match_challenge.xml 21c5ca2f22e493b88a68c6f2b606ea7288dae00a0ce5547090a0cca088eefee7
+193c224
+< /data/data/com.duolingo/shared_prefs/OnboardingState:14496568885615.xml f21d93def96e748d6719139c8602654588ba1d632051e40d43920a93d500b12c
+---
+> /data/data/com.duolingo/shared_prefs/OnboardingState:14496568885615.xml cee4df29e6955e0a64d76dea52d42f012896aaf23301cb98567e71a5fd094b53
+200c231
+< /data/data/com.duolingo/shared_prefs/PlusPrefs:14496568885615.xml f3582a2ed5cc2851ad6fa507a301c17445c3697435a71b9d32d00622bc9f7170
+---
+> /data/data/com.duolingo/shared_prefs/PlusPrefs:14496568885615.xml 6429902269a6651a37dde7d3c7bfab5b7a299a5013d20342d20f91116ff6c1cd
+202c233,234
+< /data/data/com.duolingo/shared_prefs/ReferralPrefs.xml 13ac54b4968b61d632e3d75030c7fec12f2bcac90c09080874c326898be5fbb6
+---
+> /data/data/com.duolingo/shared_prefs/ReferralPrefs.xml 4ba3be4c3417096d71b2e9a41cdeb06b8437d80c30ea1eb873fd5462691fbe50
+> /data/data/com.duolingo/shared_prefs/ResurrectedOnboardingState:14496568885615.xml 2ea894374f07c601a1f0c59e522f69d9a442f70540e3bdbc2a502623e413cc27
+210c242
+< /data/data/com.duolingo/shared_prefs/user_14496568885615_app_icon.xml f3b355179123407513cc6f993a0ad701334071bdcb5cab317974165d0c321206
+---
+> /data/data/com.duolingo/shared_prefs/user_14496568885615_app_icon.xml 523babd355770a53f610ceeb9b846ff763a53ff54fbc4aca04dc73d876b65edc
+214a247
+> /data/data/com.duolingo/shared_prefs/user_14496568885615_en_kl_learning_summary.xml 4a73920a7e7d5c1005c965457cfe2ea9911e3511dcc595be6b7605f01d5fd346
+217c250,251
+< /data/data/com.duolingo/shared_prefs/UserId(id=14496568885615)-gifting_hub_prefs.xml 6cf423f6fa3558ac9b176534baef05a405c194181c386103078aa752fc5d4359
+---
+> /data/data/com.duolingo/shared_prefs/user_14496568885615_streak_prefs.xml 815194bafbfe13f2a07195c5b43693d58bfe016b6771fb07034e19ed0e29c239
+> /data/data/com.duolingo/shared_prefs/UserId(id=14496568885615)-gifting_hub_prefs.xml ad9687ba09f16eaaf3bf95c7ae588ed8f54f9856666e7b58ad99610d6dc2b92b
+219c253,255
+< /data/data/com.duolingo/shared_prefs/widget_state.xml 11a764d2bb895c2b65916edcf6368f4c529e31c91a447829c1cc471071a39e45
+---
+> /data/data/com.duolingo/shared_prefs/widget_state.xml 5800399e24c321706eb833d2398b5cd753cfe8b681e5d08de183cf1438849c18
+> /data/data/com.duolingo/shared_prefs/words_spoken_tracking_14496568885615_en_kl.xml b4cc170fd2fe30daad13ab39a5fb82002615f7b926fa084308a38f83d3b191d7
+> /data/data/com.duolingo/shared_prefs/YearInReview2026:14496568885615.xml ce0e3715560cdecc2bd289821b37c7d60d8716f5c60ebde6861395ffcb7ae83d
