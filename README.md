@@ -1,7 +1,15 @@
 # panAPPticon
 
-A reproducible, containerized Android research environment for local dynamic and
-static analysis of an Android application.
+## Docker Android Emulator Kit with Tooling for Security and Forensics Analysis and Testing
+
+> [!IMPORTANT]
+> This environment is intended for **local**, security research and education
+
+> [!NOTE]
+> Current repository status is pointed at ongoing Duolingo Forsensics Research. 
+
+![Logo (did u get the reference?)](panAPPticon_logo.jpg)
+Look at this funny meme and enjoy this decent emulator engine with very off performance, but don't blame me for that for that (go blame bloatware).
 
 The setup runs the Android emulator and the analysis tooling (ADB, Frida, JADX)
 inside Docker. The host is only used for Docker/KVM and optional UI tools such as
@@ -80,13 +88,17 @@ is not pulled from a registry is the image itself: Google used to host prebuilt
 emulator containers, but that public registry
 (`us-docker.pkg.dev/android-emulator-268719/...`) **stops at API 30 (Android 11)
 and is no longer updated**. Apps with a higher `minSdkVersion` fail to install
-there with `INSTALL_FAILED_OLDER_SDK`.
+there with `INSTALL_FAILED_OLDER_SDK` (thank you for making my life harder btw 👋).
 
 So the image is **built once** from official Google system images using
 [emu-docker](https://github.com/google/android-emulator-container-scripts), then
 pushed to a registry and pulled like any other container image.
 
 ### Choosing the system image: x86_64 (default) vs arm64
+
+> [!WARNING]
+> TL;DR for this. Basically, to save you the trouble, only run ARM64 when you actually have the silicon for it. In older SDK versions, a usual x86_64 OS image was equipped with ARM-to-x86 translation for installed applications on the fly, but it's deprecated for newer images.
+> In your APK split, try to retrieve the x86_64 version whenever possible, or try to install the application directly from the emulator (you will need a Google account for this).
 
 The default is a **fast x86_64** image (`emulator:33-google-x64`, Android 13,
 KVM-accelerated). This is the preferred path for almost everything, **including
@@ -205,6 +217,7 @@ docker run -d --name panapp-play --device /dev/kvm \
   -p 5555:5555 -p 8554:8554 emulator:33-google-playstore-x64
 
 # 3. scrcpy -s localhost:5555 --no-audio
+# If you want emulator audio, just trim the '--no-audio' from the command. It's there as a safety measure, since it can be buggy depending on the emulator image being used.
 #    Sign into a THROWAWAY Google account, install the app from Play.
 
 # 4. Pull the splits with a provenance manifest (SHA-256s + apksigner cert):
@@ -357,3 +370,8 @@ education. Analyse only applications you are permitted to test, and do not
 interact with production services or remote infrastructure unless that is
 explicitly within your project scope. No containers are started and no tests run
 merely by viewing this repository or running `make help`.
+
+## Future Features
+Ability to choose between rooted and non-rooted images for testing and logging (Rooted and Non-rooted emulators represent separate images to be downloaded)
+
+## Optional Observavility Stack
