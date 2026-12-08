@@ -7,7 +7,8 @@ $ make poll-user
   "streakEnd": "2026-12-07",
   "active15": true
 }
-kuxtal74@fedora-lap:~/masters/Cybercrime_n_Forensics/project/panAPPticon$ make diff-dumps
+
+$ make diff-dumps
 [+] A(before)=duo-p1-before-20261207-000113   B(after)=duo-p1-after-20261207-001126
 18a19
 > /data/data/com.duolingo/cache/volley/1467163549-607672025 7bab32e9ba883767522a5acc3757180ca62a9b05a1411ffba9ae6c15c911d9dd
@@ -212,7 +213,9 @@ kuxtal74@fedora-lap:~/masters/Cybercrime_n_Forensics/project/panAPPticon$ make d
 ---
 > /data/data/com.duolingo/shared_prefs/ReferralPrefs.xml c5a07b0ca01eb42e634bf610eb9554e9088ba0f1d28e9dfe0a37cc7de1c9b9a4
 > /data/data/com.duolingo/shared_prefs/store_counter.xml 4b289575f9dc5554e4726c3751b32719a9254b37c9585e1d877ba76b08da9bba
-kuxtal74@fedora-lap:~/masters/Cybercrime_n_Forensics/project/panAPPticon$ make capture-queue 
+
+
+$ make capture-queue 
 [+] queue carve <- duo-p1-after-20261207-001126
 === queued-requests committed rows (WAL-applied):
     queuedRequestSuspend           0

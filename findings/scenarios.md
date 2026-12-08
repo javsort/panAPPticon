@@ -132,15 +132,17 @@ Each cell: `recorded? · ts true/manip · detectable?`
 
 | Scenario | On-device (local) | Logs (logcat) | Server (poll / Date) | Home Assistant | Field that betrays it |
 |---|---|---|---|---|---|
-| **P1 Control** | yes · true · — | pending read | yes · true · — (XP 253 @ 00:09:45, `active15=t`) | not wired | — (reference) |
-| **P2 Clock back** | yes · **manip −1 h** (tagged `Z`) · **no** \* | pending read | yes · true · **yes** (+1 h00 m10 s vs observed 00:31:40; **XP +29 but `active15=false`**) | not wired | `lastStreakUpdatedDateTime.time` false; non-monotonic WAL frame; **public XP↑/`active15=false` contradiction** |
-| **P3 Offline** | | | | | local vs server receive time |
-| **P4 Time zone** | yes · **true instant** · **yes** (`zoneOffset -01:00` + `Etc/GMT+1/` dir) | pending read | yes · true · agrees (+11 s vs observed 00:46:31, `active15=t`) | not wired | `zoneOffset -01:00` + `goals/progress/<id>/Etc/GMT+1/` dir |
+| **P1 Control** | yes · true · — | yes · true (session_end 00:09:07, no time/tz events) · — | yes · true · — (XP 253 @ 00:09:45, `active15=t`) | not wired | — (reference) |
+| **P2 Clock back** | yes · **manip −1 h** (tagged `Z`) · **no** \* | yes · **manip** (session_end 23:31:30, backdated) · **yes** — `Time changed by -3600 seconds` @23:24 + `Setting time of day to sec=…` + restore `+3600` @00:37 | yes · true · **yes** (+1 h00 m10 s vs observed 00:31:40; **XP +29 but `active15=false`**) | not wired | `lastStreakUpdatedDateTime.time` false; non-monotonic WAL frame; **public XP↑/`active15=false` contradiction** |
+| **P3 Offline** | yes · **true instant** (23:55:31Z, `Z`, `GMT/` dir) · — (honest) | yes · true (session_end 23:55:31, no time/tz events) · — (honest) | yes · true · agrees (DB: XP 516 @ 00:05:30 **`active15=t`** → 00:10:34 **`active15=f`**, 15-min expiry at 23:55:31+15m; **end stayed Dec-7**) | not wired | none on disk — day attributed by client `time` (Dec-7 done), not receipt (Dec-8 sync); `active15` fresh-then-expires (vs P2 born-stale) separates them |
+| **P4 Time zone** | yes · **true instant** · **yes** (`zoneOffset -01:00` + `Etc/GMT+1/` dir) | yes · true UTC (session_end 00:46:20) · **yes** — `Kernel timezone updated to 60 minutes west of GMT` + `fast-joda: Updated default timezone to Etc/GMT+1` @00:38, restore @00:52 | yes · true · agrees (+11 s vs observed 00:46:31, `active15=t`) | not wired | `zoneOffset -01:00` + `goals/progress/<id>/Etc/GMT+1/` dir |
 | **P5 Freeze** | yes · n/a (no session) · yes (12-05, accidental) | pending read | | not wired | `streak_prefs` churn-freeze + `streakExtended:false` in-range |
 
 Cell = `recorded? · ts true/manip · detectable?`. Verified from the P1/P2/P4 runs
-(`findings/p1.md`, `p2.md`, `p4.md`); P3 pending, P5 from the accidental 12-05 freeze in
-`findings/06-12.md`.
+(`findings/p1.md`, `p2.md`, `p3.md`, `p4.md`); P5 from the accidental 12-05 freeze in
+`findings/06-12.md` (deliberate skip run Dec 8). **P3 result:** offline lesson counted for
+the day **done** (Dec 7, by client `time`), not **synced** (Dec 8) — XP 494→516 but `streakEnd`
+stayed Dec-7; `active15=true` (vs P2's false) is the honest-offline/clock-back discriminator.
 
 \* P2 is **not** detectable from the artifact alone — only against an external anchor (server
 `Date` / NTP) or via WAL frame ordering. **Caveat:** P2 and P4 ran *after* P1 had already
@@ -150,5 +152,12 @@ earned Dec 7, so they prove the **timestamp-field** behaviour but not **streak-d
 the two manual `poll-user` headers only corroborate. **Key P2 result:** the manipulation is
 detectable from the *public profile endpoint alone* — `total_xp` rose +29 while
 `hasRecentActivity15` stayed `false` in the same response (backdated client time fooled the
-server's recency logic; honest P1/P4 show `active15=true`). Logcat and Home Assistant columns
-still to be filled.
+server's recency logic; honest P1/P4 show `active15=true`). **Logcat result (2026-12-08):** the system log is the one
+source that witnesses **both** manipulations directly — P2's clock-back as
+`PermissionStorageTimeChangeReceiver: Time changed by -3600 seconds` + `Setting time of day`,
+P4's zone shift as `Kernel timezone updated to 60 minutes west of GMT` + app-level
+`fast-joda: Updated default timezone to Etc/GMT+1`; P1/P3 show honest session_end with no
+such events. So detection coverage is **disk = P4 only, server = P2 only, logcat = both** —
+but logcat is **volatile** (ring buffer, live-capture only, lost on reboot, not part of the
+`/data` image), so it is the most complete *and* the most ephemeral source. Only the union of
+all three covers every manipulation persistently. Home Assistant column never wired (mark N/A).
