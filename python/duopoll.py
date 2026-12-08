@@ -5,7 +5,10 @@ Examples:
   python duopoll.py ccf_test1 ccf_test2 --interval 5m --duration 24h
   python duopoll.py -f targets.txt --interval 10m --jitter 30s --only-changes
   python duopoll.py ccf_test1 --db postgresql://duo:duo@localhost/duo
+
+Written by Nadim Abuhaltam (@MidanLP) - https://github.com/MidanLP
 """
+
 import argparse
 import hashlib
 import json

@@ -1,15 +1,15 @@
 # panAPPticon
 
-## Docker Android Emulator Kit with Tooling for Security and Forensics Analysis and Testing
+Docker Android Emulator Kit with Tooling for Security and Forensics Analysis and Testing
+
+![Logo (did u get the reference?)](panAPPticon_logo.jpg)
+Look at this funny meme and enjoy this decent emulator engine with very off performance, but don't blame me for that for that (go blame bloatware).
 
 > [!IMPORTANT]
 > This environment is intended for **local**, security research and education
 
 > [!NOTE]
 > Current repository status is pointed at ongoing Duolingo Forsensics Research. 
-
-![Logo (did u get the reference?)](panAPPticon_logo.jpg)
-Look at this funny meme and enjoy this decent emulator engine with very off performance, but don't blame me for that for that (go blame bloatware).
 
 The setup runs the Android emulator and the analysis tooling (ADB, Frida, JADX)
 inside Docker. The host is only used for Docker/KVM and optional UI tools such as
@@ -374,4 +374,62 @@ merely by viewing this repository or running `make help`.
 ## Future Features
 Ability to choose between rooted and non-rooted images for testing and logging (Rooted and Non-rooted emulators represent separate images to be downloaded)
 
-## Optional Observavility Stack
+## Optional observability stack
+
+A small, **separate** compose project ([`compose.observability.yaml`](compose.observability.yaml))
+that provides the **independent, server-side time anchor** the on-device acquisition cannot:
+it polls the *public* Duolingo profile endpoint on a schedule and records every response —
+crucially the server `Date` header plus the public fields (`streak`, `totalXp`, `streakEnd`,
+`hasRecentActivity15`) — into Postgres, with Grafana for visualisation. It has its own
+lifecycle on purpose: the analysis lab (`compose.yaml`, emulator + toolbox) is heavy and runs
+only during sessions, whereas this stack is meant to run **persistently** for multi-week
+collection.
+
+```
+┌─ poller ──────────┐   polls https://www.duolingo.com/2017-06-30/users?username=…
+│ python/duopoll.py │──────────────┐   (your own test accounts only; UA declares research)
+└───────────────────┘              ▼
+                          ┌─ db (postgres:16) ─┐        ┌─ grafana ─┐
+                          │  table: polls      │◀───────│ dashboards │
+                          │  TIMESTAMPTZ = UTC │        └───────────┘
+                          └────────────────────┘
+```
+
+Three services:
+
+- **`db`** — `postgres:16-alpine`, the poll store. Schema + seed in
+  [`db/init/`](db/init) run once on first boot (`00_schema.sql`, `10_seed.sql`). The `polls`
+  table keys every row by `sent_utc` / `server_date_utc` (both `TIMESTAMPTZ`, stored **UTC**;
+  Grafana only *renders* in the browser's local zone). Bound to `127.0.0.1:5432`.
+- **`grafana`** — `grafana/grafana:11.3.0`, provisioned datasource + dashboards from
+  [`grafana/`](grafana). At `http://localhost:3000` (admin creds in `.env`).
+- **`poller`** — [`python/duopoll.py`](python/duopoll.py) as a long-lived sidecar
+  (`restart: unless-stopped` is the supervisor; its own loop is the scheduler). Targets and
+  cadence come from `.env` (`POLL_TARGETS`, `POLL_INTERVAL`, `POLL_JITTER`); `--only-changes`
+  keeps the table lean. Connects to `db:5432` over the compose network; the password is passed
+  via `PGPASSWORD` so it stays out of `docker inspect`.
+
+```bash
+make obs-up        # start Postgres + Grafana + poller (regenerates the seed first)
+make obs-down      # stop them (named volumes survive)
+make obs-reset     # stop AND wipe the DB/Grafana volumes
+make obs-status    # container status
+make obs-logs      # follow all three; `make grafana-logs` for just Grafana
+make snapshot      # regenerate db/init/10_seed.sql from the SQLite snapshot
+
+make poll-user POLL_USER=<username>   # one-shot manual poll (server Date + public fields)
+```
+
+Config/credentials come from the project `.env` (copy `.env.example` and **change the
+passwords**); `obs-up` creates one from the example if absent. Both services bind to
+**loopback only**, and the stack pins its own subnet (`172.31.242.0/24`) so a host nftables
+`forward` chain can allowlist exactly the poller's egress.
+
+> [!NOTE]
+> Why it matters for the forensics work: the on-device clock is itself the thing under test, so
+> a timestamp read from the device can never self-validate. The poller's `server_date_utc` is an
+> **external** clock — comparing the client-recorded `lastStreakUpdatedDateTime` against it is
+> what makes a rolled-back device clock detectable. In the time-manipulation scenarios this stack
+> caught a clock-back from the **public endpoint alone** (XP rose while `hasRecentActivity15`
+> stayed false). See [`findings/`](findings) for the full evaluation. Poll **only your own test
+> accounts**.
