@@ -8,7 +8,7 @@
   "tags": ["panappticon", "forensics", "scenarios"],
   "timezone": "utc",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "time": { "from": "2026-12-06T00:00:00.000Z", "to": "2026-12-10T00:00:00.000Z" },
   "templating": { "list": [] },
   "panels": [
@@ -19,7 +19,7 @@
       "gridPos": { "h": 4, "w": 24, "x": 0, "y": 0 },
       "options": {
         "mode": "markdown",
-        "content": "### Time-manipulation forensics — six scenarios compared\nEach lesson changes **one** variable. Colour: 🟩 source catches it · 🟥 blind spot / server anomaly · 🟧 partial / ambiguous · ⬜ n/a.\nThe **split timestamp** is `time` (UTC instant, tagged `Z`) + `zoneOffset` (local offset) — clock attacks corrupt the instant, zone attacks corrupt the offset. The bottom panel reads the **real `polls` rows** captured in each run's UTC window."
+        "content": "### Time-manipulation forensics — six scenarios\nTop two panels = the comparison summary. Below = **one panel per experiment reading the real `polls` rows** captured in that run's UTC window (window bounds come from the `scenarios` table; everything else is live DB data).\nColour: 🟩 `active15`/source = true/caught · 🟥 false/blind spot · 🟧 partial · ⬜ n/a. Split stamp = `time` (UTC instant) + `zoneOffset` (local offset)."
       }
     },
     {
@@ -40,9 +40,7 @@
       ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": {
-        "defaults": {
-          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
-        },
+        "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } },
         "overrides": [
           {
             "matcher": { "id": "byName", "options": "Day bucket" },
@@ -87,7 +85,7 @@
     {
       "id": 3,
       "type": "table",
-      "title": "Detection coverage — which source catches each manipulation (no single source is complete + persistent)",
+      "title": "Detection coverage — which source catches each manipulation",
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 13 },
       "targets": [
@@ -102,9 +100,7 @@
       ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": {
-        "defaults": {
-          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
-        },
+        "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } },
         "overrides": [
           {
             "matcher": { "id": "byRegexp", "options": "Disk image.*|Server / polls.*|Logcat.*" },
@@ -135,45 +131,89 @@
       }
     },
     {
-      "id": 4,
+      "id": 10,
+      "type": "text",
+      "title": "",
+      "gridPos": { "h": 2, "w": 24, "x": 0, "y": 21 },
+      "options": { "mode": "markdown", "content": "## Per-experiment — real poll rows in each run's UTC window  _(live `polls` data; empty = server saw nothing, e.g. the freeze)_" }
+    },
+    {
+      "id": 21,
       "type": "table",
-      "title": "Live server fingerprint per scenario — real poll rows joined into each run's UTC window",
+      "title": "P1 — control · honest UTC, expect active15=true",
+      "description": "Reference run. Client stamp 2026-12-07T00:09:07Z, zoneOffset Z. Streak 3→4.",
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
-      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 21 },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
-          "format": "table",
-          "rawQuery": true,
-          "editorMode": "code",
-          "rawSql": "SELECT s.label AS \"Scenario\", to_char(s.window_start,'MM-DD HH24:MI')||'–'||to_char(s.window_end,'HH24:MI')||'Z' AS \"Window (UTC)\", count(p.id) AS \"Polls\", CASE WHEN count(p.id)=0 THEN '—' ELSE min(p.total_xp)::text||' → '||max(p.total_xp)::text END AS \"total_xp\", CASE WHEN count(p.id)=0 THEN '—' ELSE min(p.streak)::text||' → '||max(p.streak)::text END AS \"streak\", COALESCE(max(p.streak_end)::text,'—') AS \"streak_end\", COALESCE(string_agg(DISTINCT p.recent_activity_15::text, ', ' ORDER BY p.recent_activity_15::text),'—') AS \"active15 seen\" FROM scenarios s LEFT JOIN polls p ON p.server_date_utc >= s.window_start AND p.server_date_utc < s.window_end GROUP BY s.ord, s.label, s.window_start, s.window_end ORDER BY s.ord;"
-        }
-      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 23 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p1' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
-      "fieldConfig": {
-        "defaults": {
-          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
-        },
-        "overrides": [
-          {
-            "matcher": { "id": "byName", "options": "active15 seen" },
-            "properties": [
-              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
-              { "id": "mappings", "value": [ { "type": "value", "options": {
-                  "true": { "color": "green", "index": 0 },
-                  "false": { "color": "red", "index": 1 },
-                  "false, true": { "color": "orange", "index": 2 },
-                  "—": { "color": "#808080", "index": 3 }
-              } } ] }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "Polls" },
-            "properties": [ { "id": "custom.align", "value": "center" } ]
-          }
-        ]
-      }
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
+    },
+    {
+      "id": 22,
+      "type": "table",
+      "title": "P2 — clock -1h · expect XP↑ while active15=FALSE (the tell)",
+      "description": "Clock rolled back 1h. Client stamp 2026-12-06T23:31:30Z (zoneOffset still Z). XP rises but active15 stays false = self-contradiction. Server-detectable.",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 23 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p2' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
+    },
+    {
+      "id": 23,
+      "type": "table",
+      "title": "P3 — offline straddle · honest; active15 true then expires at +15m",
+      "description": "Lesson done offline 2026-12-07T23:55:31Z, synced after midnight. Same SHAPE as P2 (client<server) but honest — active15 reads true then flips false at the 15-min edge (00:10:31).",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 31 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p3' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
+    },
+    {
+      "id": 24,
+      "type": "table",
+      "title": "P4 — timezone -1h · instant honest, active15=true (server agrees)",
+      "description": "Only the zone moved (Etc/GMT+1). Client stamp 2026-12-07T00:46:20Z, zoneOffset -01:00. Server sees normal fresh activity; the lie is on disk only.",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 31 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p4' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
+    },
+    {
+      "id": 25,
+      "type": "table",
+      "title": "P5 — freeze (skip) · server-silent (expect no/empty rows)",
+      "description": "No session: a streak freeze auto-covered Dec-8 at the boundary. The public endpoint shows no activity change — an empty window here IS the result.",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 39 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p5' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
+    },
+    {
+      "id": 26,
+      "type": "table",
+      "title": "P6 — theft (tz) · stolen day, active15=true (server-undetectable)",
+      "description": "tz back across local midnight. Client stamp 2026-12-09T00:19:11Z, zoneOffset -01:00. Server: streak 4→5, streakEnd stays 2026-12-08, active15 true — concurs with the theft. Only disk betrays it.",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 39 },
+      "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p6' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
+        { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
     }
   ]
 }
