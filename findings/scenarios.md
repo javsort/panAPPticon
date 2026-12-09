@@ -136,7 +136,8 @@ Each cell: `recorded? · ts true/manip · detectable?`
 | **P2 Clock back** | yes · **manip −1 h** (tagged `Z`) · **no** \* | yes · **manip** (session_end 23:31:30, backdated) · **yes** — `Time changed by -3600 seconds` @23:24 + `Setting time of day to sec=…` + restore `+3600` @00:37 | yes · true · **yes** (+1 h00 m10 s vs observed 00:31:40; **XP +29 but `active15=false`**) | not wired | `lastStreakUpdatedDateTime.time` false; non-monotonic WAL frame; **public XP↑/`active15=false` contradiction** |
 | **P3 Offline** | yes · **true instant** (23:55:31Z, `Z`, `GMT/` dir) · — (honest) | yes · true (session_end 23:55:31, no time/tz events) · — (honest) | yes · true · agrees (DB: XP 516 @ 00:05:30 **`active15=t`** → 00:10:34 **`active15=f`**, 15-min expiry at 23:55:31+15m; **end stayed Dec-7**) | not wired | none on disk — day attributed by client `time` (Dec-7 done), not receipt (Dec-8 sync); `active15` fresh-then-expires (vs P2 born-stale) separates them |
 | **P4 Time zone** | yes · **true instant** · **yes** (`zoneOffset -01:00` + `Etc/GMT+1/` dir) | yes · true UTC (session_end 00:46:20) · **yes** — `Kernel timezone updated to 60 minutes west of GMT` + `fast-joda: Updated default timezone to Etc/GMT+1` @00:38, restore @00:52 | yes · true · agrees (+11 s vs observed 00:46:31, `active15=t`) | not wired | `zoneOffset -01:00` + `goals/progress/<id>/Etc/GMT+1/` dir |
-| **P5 Freeze** | yes · n/a (no session) · yes (12-05, accidental) | pending read | | not wired | `streak_prefs` churn-freeze + `streakExtended:false` in-range |
+| **P5 Freeze** | yes · n/a (no session) · yes (**Dec-8 live**: freeze auto-consumed at boundary, `endDate`→Dec-8 while `lastExtendedDate` stays Dec-7, freeze **2→1**) | yes · freeze-use logged · yes — `StreakFreezeUsedDialogMessage … totalNumOfFreezesEquipped: 1 … endDate=2026-12-08, lastExtendedDate=2026-12-07` @23:58 | yes · streak held · n/a (freeze is legit) — server `endDate` Dec-8, `streak` 4 | not wired | freeze-inventory decrement (`num_item_streak_freeze` 2→1) + `endDate` advances while `lastExtendedDate` does not |
+| **P6 Theft (tz)** | yes · true instant (00:19:11Z) · **yes** (`zoneOffset -01:00` + `Etc/GMT+1/` dir; **`user_streak_states.json` MOVED** 4→5, `lastExtendedDate`→Dec-8 = real streak-day theft) | yes · true UTC (session_end 00:19) · yes (tz-change events, as P4) | yes · reports stolen day · **NO (undetectable)** — `streakEnd 2026-12-08`, `streak 5`, **`active15=true`** | not wired | `zoneOffset -01:00` + `Etc/GMT+1/` dir + **moved `user_streak_states.json`** — on disk only; freeze refunded 1→2 |
 
 Cell = `recorded? · ts true/manip · detectable?`. Verified from the P1/P2/P4 runs
 (`findings/p1.md`, `p2.md`, `p3.md`, `p4.md`); P5 from the accidental 12-05 freeze in
@@ -145,9 +146,13 @@ the day **done** (Dec 7, by client `time`), not **synced** (Dec 8) — XP 494→
 stayed Dec-7; `active15=true` (vs P2's false) is the honest-offline/clock-back discriminator.
 
 \* P2 is **not** detectable from the artifact alone — only against an external anchor (server
-`Date` / NTP) or via WAL frame ordering. **Caveat:** P2 and P4 ran *after* P1 had already
-earned Dec 7, so they prove the **timestamp-field** behaviour but not **streak-day theft** —
-`user_streak_states.json` moved only in P1. Server column is now backed by the duopoll **DB**
+`Date` / NTP) or via WAL frame ordering. **Caveat (now RESOLVED by P6):** P2/P3/P4 ran *after* P1 had
+already earned Dec 7, so they proved the **timestamp-field** behaviour but not **streak-day theft**
+(`user_streak_states.json` moved only in P1). **P6 closes this:** a timezone backdate across the
+local midnight moved `user_streak_states.json` (streak 4→5, `lastExtendedDate`→Dec-8) = an actual
+stolen streak day — **and the server accepted it with `active15=true` (undetectable server-side)**.
+So the streak day is **local-midnight-keyed**; a tz shift robs a day where a clock-back (P2) would be
+caught. P6 is the mirror of P2: disk-detectable / server-silent, vs P2's server-detectable / disk-silent. Server column is now backed by the duopoll **DB**
 (`polls` table, UTC; `server_date_utc` ≈ `sent_utc` to <0.5 s, so the poller is a sound anchor) —
 the two manual `poll-user` headers only corroborate. **Key P2 result:** the manipulation is
 detectable from the *public profile endpoint alone* — `total_xp` rose +29 while

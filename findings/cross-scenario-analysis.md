@@ -28,7 +28,8 @@ is what lets a clock attack and a zone attack leave **different** fingerprints.
 | **P2** clock −1 h | **FALSE** (−1 h) | true (`Z`) | **wrong** (Dec-6) | **No** * | **Yes** | **Yes** |
 | **P3** offline | true | true (`Z`) | **correct** (Dec-7) | — honest | looks like P2 † | — honest |
 | **P4** tz −1 h | true | **FALSE** (`-01:00`) | correct | **Yes** | No (agrees) | **Yes** |
-| **P5** freeze | n/a (no session) | n/a | frozen day | yes ‡ | pending | pending |
+| **P5** freeze | n/a (no session) | n/a | frozen (Dec-8) | yes ‡ | n/a (legit) | pending |
+| **P6** theft (tz) | true | **FALSE** (`-01:00`) | **STOLEN** to prev local day (Dec-8) | **Yes** (+ `user_streak_states` moves) | **No** (`active15=t`, server concurs) | **Yes** |
 
 \* P2 leaves no tell in Duolingo's own artifacts except WAL **frame non-monotonicity** (the
 backdated frame sits out of physical write order).
@@ -142,11 +143,20 @@ by its timestamp.)
 
 ## Limitations (state these in the paper)
 
-- **Streak-day theft untested.** P2/P3/P4 all ran on a Dec-7 that P1 had **already earned**, so
-  `user_streak_states.json` moved only in P1. These runs prove the **timestamp-field** behaviour,
-  not whether a manipulated clock can actually **rob or shift a streak day**. Re-run P2/P4 as the
-  **sole lesson of a fresh, unearned day** (and to test whether the streak boundary is keyed on
-  UTC or local midnight).
+- **Streak-day theft — RESOLVED by P6 (see `p6.md`).** P2/P3/P4 ran on an already-earned Dec-7, so
+  they proved only the timestamp-field behaviour. **P6** did the missing test: a **timezone** backdate
+  across the **local** midnight (lesson at true 00:19Z Dec 9, `zoneOffset -01:00` → local 23:19 Dec 8)
+  **moved `user_streak_states.json`** — streak 4→5, `lastExtendedDate`→Dec-8 — i.e. an **actual stolen
+  streak day**, the first run besides P1 to move that file. Two headline consequences:
+    - **The streak day is LOCAL-midnight-keyed.** A tz shift can rob/backfill a day; a clock-back (P2)
+      could too but is server-detectable, whereas **P6 is server-UNDETECTABLE** (`active15=true`,
+      instant honest, server concurs with `streakEnd 2026-12-08`). P6 is the exact mirror of P2:
+      **disk-detectable / server-silent** vs P2's **server-detectable / disk-silent**. The only P6 tell
+      is the on-disk `zoneOffset -01:00` + `Etc/GMT+1/` dir.
+    - **Freeze refund:** the backdated lesson reclaimed the streak freeze that had auto-covered Dec 8
+      (`num_item_streak_freeze` 1→2) — a compounding economic exploit.
+  Remaining (post-deadline): tz-theft on a day that is **neither earned nor frozen** (day conjured from
+  nothing), and the forward direction (tz ahead → skip/erase a day).
 - **Sequential, cumulative device.** One persistent emulator + account, not clean-room trials
   (deliberate — see `scenarios.md` state-management). Mitigated by per-run before/after diffs and
   the ground-truth log.
@@ -155,10 +165,18 @@ by its timestamp.)
 - **One acquisition race** fixed operationally: a vanishing `files/datastore/*.tmp` failed a
   P4 acquire once; harden `make acquire` to tolerate it.
 
-## What P5 will add
+## P5 + P6 result (both captured in the Dec 8→9 run — see `p6.md`)
 
-The freeze scenario completes the fifth row: whether an equipped streak freeze preserves the
-streak across a **zero-activity** day, and the field that distinguishes a **frozen** day
-(inventory `consumed:true`, streak held, no XP bucket) from an **earned** day (XP bucket +
-`lastExtendedDate` advances) from a **break** (streak resets). That three-way distinction is the
-P5 contribution. Run per `p5-plan.md`; freeze already confirmed equipped (2, free) on disk.
+The freeze and theft scenarios were observed in a single night and are the capstone:
+
+- **P5 (freeze), confirmed live:** at the Dec-8→9 boundary the missed Dec 8 **auto-consumed one
+  streak freeze** — `endDate` advanced to Dec 8 while `lastExtendedDate` stayed Dec 7 (coverage, not
+  extension), streak length held at 4, inventory **2→1**. So a **frozen** day = freeze decrement +
+  `endDate` advances without `lastExtendedDate` — distinct from an **earned** day (`lastExtendedDate`
+  advances, streak length +1) and a **break** (streak resets).
+- **P6 (theft), confirmed and server-stealthy:** see the resolved limitation above — local-midnight
+  keying lets a tz backdate steal a streak day (length 4→5) invisibly to the server, and even refund
+  the freeze. It is the mirror of P2 and the strongest single result.
+
+All six rows of the matrix are now filled (logcat for P5 still to be read). Remaining is optional
+future work (clean-slate theft, forward-direction tz, multi-day repetition).
