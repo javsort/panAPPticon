@@ -8,9 +8,24 @@
   "tags": ["panappticon", "forensics", "scenarios"],
   "timezone": "utc",
   "schemaVersion": 39,
-  "version": 2,
+  "version": 3,
   "time": { "from": "2026-12-06T00:00:00.000Z", "to": "2026-12-10T00:00:00.000Z" },
-  "templating": { "list": [] },
+  "templating": { "list": [
+    {
+      "name": "target",
+      "label": "Account",
+      "type": "query",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "definition": "SELECT DISTINCT target FROM polls ORDER BY 1",
+      "query": "SELECT DISTINCT target FROM polls ORDER BY 1",
+      "refresh": 1,
+      "sort": 1,
+      "includeAll": false,
+      "multi": false,
+      "current": { "text": "kxdyVe0Q", "value": "kxdyVe0Q", "selected": true },
+      "options": [ { "text": "kxdyVe0Q", "value": "kxdyVe0Q", "selected": true } ]
+    }
+  ] },
   "panels": [
     {
       "id": 1,
@@ -145,7 +160,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 23 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p1' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p1' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
@@ -158,7 +173,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 23 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p2' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p2' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
@@ -171,7 +186,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 31 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p3' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p3' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
@@ -184,7 +199,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 31 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p4' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p4' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
@@ -197,7 +212,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 39 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p5' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p5' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
@@ -210,7 +225,7 @@
       "datasource": { "type": "postgres", "uid": "panappticon-pg" },
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 39 },
       "targets": [ { "refId": "A", "datasource": { "type": "postgres", "uid": "panappticon-pg" }, "format": "table", "rawQuery": true, "editorMode": "code",
-        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p6' WHERE p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
+        "rawSql": "SELECT to_char(p.sent_utc,'MM-DD HH24:MI:SS') AS \"sent (UTC)\", p.total_xp AS \"XP\", p.streak AS \"streak\", p.streak_end AS \"streakEnd\", p.recent_activity_15 AS \"active15\", p.changed AS \"changed\", p.http_status AS \"HTTP\" FROM polls p JOIN scenarios s ON s.id='p6' WHERE p.target = '$target' AND p.sent_utc >= s.window_start AND p.sent_utc < s.window_end ORDER BY p.sent_utc;" } ],
       "options": { "showHeader": true, "cellHeight": "sm" },
       "fieldConfig": { "defaults": { "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false } }, "overrides": [
         { "matcher": { "id": "byName", "options": "active15" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "true": { "color": "green", "index": 0 }, "false": { "color": "red", "index": 1 } } } ] } ] } ] }
