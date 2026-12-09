@@ -1,0 +1,179 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "uid": "panappticon-scenarios",
+  "title": "panAPPticon — scenario comparison",
+  "tags": ["panappticon", "forensics", "scenarios"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "2026-12-06T00:00:00.000Z", "to": "2026-12-10T00:00:00.000Z" },
+  "templating": { "list": [] },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "",
+      "gridPos": { "h": 4, "w": 24, "x": 0, "y": 0 },
+      "options": {
+        "mode": "markdown",
+        "content": "### Time-manipulation forensics — six scenarios compared\nEach lesson changes **one** variable. Colour: 🟩 source catches it · 🟥 blind spot / server anomaly · 🟧 partial / ambiguous · ⬜ n/a.\nThe **split timestamp** is `time` (UTC instant, tagged `Z`) + `zoneOffset` (local offset) — clock attacks corrupt the instant, zone attacks corrupt the offset. The bottom panel reads the **real `polls` rows** captured in each run's UTC window."
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Manipulation fingerprint — what is corrupted and where the day lands",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 4 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT label AS \"Scenario\", manipulation AS \"Manipulation\", corrupted_field AS \"Corrupted field\", zone_offset AS \"zoneOffset\", day_bucket AS \"Day bucket\", streak_before AS \"Streak before\", streak_after AS \"Streak after\", active15 AS \"active15\" FROM scenarios ORDER BY ord;"
+        }
+      ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Day bucket" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "Dec-7 (correct)": { "color": "green", "index": 0 },
+                  "Dec-6 (WRONG)": { "color": "red", "index": 1 },
+                  "Dec-8 (STOLEN)": { "color": "red", "index": 2 },
+                  "Dec-8 (frozen)": { "color": "orange", "index": 3 }
+              } } ] }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "active15" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "true": { "color": "green", "index": 0 },
+                  "false": { "color": "red", "index": 1 },
+                  "true->expires": { "color": "orange", "index": 2 },
+                  "n/a": { "color": "#808080", "index": 3 }
+              } } ] }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Corrupted field" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "instant (time)": { "color": "red", "index": 0 },
+                  "zoneOffset": { "color": "orange", "index": 1 },
+                  "none": { "color": "green", "index": 2 },
+                  "none (honest)": { "color": "green", "index": 3 },
+                  "n/a (no session)": { "color": "#808080", "index": 4 }
+              } } ] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Detection coverage — which source catches each manipulation (no single source is complete + persistent)",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 13 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT label AS \"Scenario\", corrupted_field AS \"Corrupted field\", disk AS \"Disk image (persistent)\", server AS \"Server / polls (persistent)\", logcat AS \"Logcat (volatile)\", active15 AS \"active15\" FROM scenarios ORDER BY ord;"
+        }
+      ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byRegexp", "options": "Disk image.*|Server / polls.*|Logcat.*" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "Yes": { "color": "green", "index": 0 },
+                  "Yes (app)": { "color": "green", "index": 1 },
+                  "No": { "color": "red", "index": 2 },
+                  "WAL-only": { "color": "orange", "index": 3 },
+                  "looks-like-P2": { "color": "orange", "index": 4 }
+              } } ] }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "active15" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "true": { "color": "green", "index": 0 },
+                  "false": { "color": "red", "index": 1 },
+                  "true->expires": { "color": "orange", "index": 2 },
+                  "n/a": { "color": "#808080", "index": 3 }
+              } } ] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Live server fingerprint per scenario — real poll rows joined into each run's UTC window",
+      "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 21 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "postgres", "uid": "panappticon-pg" },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT s.label AS \"Scenario\", to_char(s.window_start,'MM-DD HH24:MI')||'–'||to_char(s.window_end,'HH24:MI')||'Z' AS \"Window (UTC)\", count(p.id) AS \"Polls\", CASE WHEN count(p.id)=0 THEN '—' ELSE min(p.total_xp)::text||' → '||max(p.total_xp)::text END AS \"total_xp\", CASE WHEN count(p.id)=0 THEN '—' ELSE min(p.streak)::text||' → '||max(p.streak)::text END AS \"streak\", COALESCE(max(p.streak_end)::text,'—') AS \"streak_end\", COALESCE(string_agg(DISTINCT p.recent_activity_15::text, ', ' ORDER BY p.recent_activity_15::text),'—') AS \"active15 seen\" FROM scenarios s LEFT JOIN polls p ON p.server_date_utc >= s.window_start AND p.server_date_utc < s.window_end GROUP BY s.ord, s.label, s.window_start, s.window_end ORDER BY s.ord;"
+        }
+      ],
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": false }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "active15 seen" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "basic" } },
+              { "id": "mappings", "value": [ { "type": "value", "options": {
+                  "true": { "color": "green", "index": 0 },
+                  "false": { "color": "red", "index": 1 },
+                  "false, true": { "color": "orange", "index": 2 },
+                  "—": { "color": "#808080", "index": 3 }
+              } } ] }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Polls" },
+            "properties": [ { "id": "custom.align", "value": "center" } ]
+          }
+        ]
+      }
+    }
+  ]
+}
